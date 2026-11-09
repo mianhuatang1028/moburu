@@ -7,7 +7,9 @@
    做什么：
    1. 读取 assets/js/data.js 里的 WORKS（按 num 逐章比对）。
    2. 章节「首次出现」→ 写入 firstPostedAt（当前 UTC+8 时间）+ 首发内容 SHA-256。
-   3. 已存在但内容变了 → 只追加一条 revisions 记录，**绝不改写 firstPostedAt**。
+      正文首次公开 → 另写 bodyFirstPostedAt（全文首发），同样只写一次。
+   3. 已存在但内容变了（含正文增删）→ 只追加一条 revisions 记录，
+      **绝不改写 firstPostedAt / bodyFirstPostedAt**。
    4. 生成 assets/js/posts.js（页面同步读取）与 posts.json（公开存证文件）。
 
    重要：firstPostedAt 只写一次。以后正文补发、修订、改错别字，都只会
@@ -40,8 +42,23 @@ function loadConst(src, name) {
   return ctx.__OUT__;
 }
 
+/* 正文按章存放于 chapters/<作品>/<章号>.json；把正文哈希纳入章节指纹，
+   这样正文的任何增删改动都会留下一条修订记录，且能单独记录「全文首发」时间。 */
+function bodyInfo(work, c) {
+  const fp = path.join(ROOT, 'chapters', work.id, String(c.num) + '.json');
+  if (!fs.existsSync(fp)) return null;
+  try {
+    const j = JSON.parse(fs.readFileSync(fp, 'utf8'));
+    const paragraphs = Array.isArray(j.paragraphs) ? j.paragraphs : [];
+    return {
+      hash: sha256(JSON.stringify(paragraphs)),
+      chars: j.chars || 0,
+      paragraphs: paragraphs.length
+    };
+  } catch (e) { return null; }
+}
 /* 章节内容指纹：所有内容字段都参与，任何改动都会被检出 */
-function chapterPayload(work, c) {
+function chapterPayload(work, c, bodyHash) {
   return JSON.stringify({
     work: work.id,
     num: c.num,
@@ -49,7 +66,8 @@ function chapterPayload(work, c) {
     title: c.title || {},
     bio: c.bio || {},
     excerpt: c.excerpt || {},
-    content: c.content || {}
+    content: c.content || {},
+    body: bodyHash || ''
   });
 }
 function sha256(s) {
@@ -78,7 +96,7 @@ const log = {
   site: 'moburu.vip',
   timezone: 'Asia/Shanghai (UTC+8)',
   purpose: '记录每章内容首次公开发布到本站的时间，用于证明原创性与版权归属。',
-  rules: 'firstPostedAt 只在章节首次出现时写入，之后永不覆盖；内容变更只追加 revisions 与 updatedAt。',
+  rules: 'firstPostedAt 只在章节首次出现时写入、bodyFirstPostedAt 只在正文首次公开时写入，两者之后永不覆盖；内容变更只追加 revisions 与 updatedAt。sha256 含正文哈希。',
   verification: '本文件与 assets/js/posts.js 随每次发布一并提交到公开 GitHub 仓库。git commit 时间、GitHub Pages 部署记录、搜索引擎收录与网络存档（如 Wayback Machine）共同构成第三方可核验的时间证据；sha256 为发布当时章节内容的哈希。',
   copyright: '© 2026 默不如zZZ. All rights reserved. / 保留所有权利。',
   generatedAt: now,
@@ -92,10 +110,11 @@ for (const w of WORKS) {
   for (const c of (w.chapters || [])) {
     if (!hasContent(c)) continue;          // 纯占位章节（如「即将上线」的序）不记首发
     const key = String(c.num);
-    const h = sha256(chapterPayload(w, c));
+    const bi = bodyInfo(w, c);
+    const h = sha256(chapterPayload(w, c, bi && bi.hash));
     const p = oldMap[key];
     if (!p) {
-      out[key] = {
+      const rec = {
         num: c.num,
         name: c.name || '',
         firstPostedAt: now,
@@ -104,15 +123,29 @@ for (const w of WORKS) {
         updatedAt: now,
         revisions: []
       };
+      if (bi) {
+        rec.bodyFirstPostedAt = now;       // 全文首发：只写一次
+        rec.bodyFirstSha256 = bi.hash;
+        rec.bodySha256 = bi.hash;
+        rec.bodyChars = bi.chars;
+      }
+      out[key] = rec;
       added++;
     } else {
       const rec = JSON.parse(JSON.stringify(p));
+      if (bi && !rec.bodyFirstPostedAt) {
+        rec.bodyFirstPostedAt = now;       // 补发全文：记录全文首发，不改目录首发
+        rec.bodyFirstSha256 = bi.hash;
+        rec.bodySha256 = bi.hash;
+        rec.bodyChars = bi.chars;
+      }
       if (p.sha256 !== h) {
-        rec.revisions = (rec.revisions || []).concat([{
-          at: now, sha256: h, previousSha256: p.sha256
-        }]);
+        const rev = { at: now, sha256: h, previousSha256: p.sha256 };
+        if (bi) { rev.bodySha256 = bi.hash; rev.bodyChars = bi.chars; }
+        rec.revisions = (rec.revisions || []).concat([rev]);
         rec.sha256 = h;
         rec.updatedAt = now;
+        if (bi) { rec.bodySha256 = bi.hash; rec.bodyChars = bi.chars; }
         changed++;
       } else {
         kept++;

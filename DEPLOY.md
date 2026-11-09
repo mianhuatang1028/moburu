@@ -141,17 +141,35 @@ www  CNAME  mianhuatang1028.github.io
 
 ## 六、日常更新工作流（官网优先更新）
 
-1. 改 `assets/js/data.js`：按 `num` 合并章节（**只改对应章，别整表覆盖**），
-   填 `title` / `bio`（山海经小传）/ `excerpt` 或 `content` 正文；加新作品就往 `WORKS` 追加对象。
-2. **跑一次发版脚本**（自动打首发时间戳）：
+《恨长沙》**已全本公开**：45 章 / 3023 段 / 约 19.8 万字。正文按章独立存放，
+改稿只动对应文件，不会牵动全站：
+
+```
+chapters/henchangsha/0.json   ← 引：鲲鹏
+chapters/henchangsha/1.json   ← 第一章 鸮
+...
+chapters/henchangsha/44.json  ← 第四十四章 诸犍
+chapters/henchangsha/*.html   ← 静态存档页（脚本生成，勿手改）
+chapters/henchangsha/index.json  ← 章节清单与全书字数
+```
+
+1. **改内容**：
+   - 修订某章正文 → 只改 `chapters/<作品>/<章号>.json` 里的 `paragraphs`，并同步 `chars`。
+   - 新增章节 → 放一份同格式 JSON，在 `index.json` 与 `assets/js/data.js` 的 `chapters`
+     补目录项。**`num` 是永久身份，永不复用**（收藏链接、URL、存证都靠它）。
+   - 改简介 / 标签 / 山海经小传 → 改 `assets/js/data.js`。
+2. **跑两条命令，顺序不能反**：
    ```bash
-   node tools/publish.js
+   node tools/publish.js       # 首发时间戳 + 修订记录 → posts.js / posts.json
+   node tools/build-pages.js   # 重建静态存档页 + sitemap.xml / robots.txt / llms.txt
    ```
-   - 新章节 → 写入 `firstPostedAt`（当前 UTC+8 时间）+ 首发内容 SHA-256。
-   - 老章节内容有改动 → 只追加一条 `revisions` 记录并更新 `updatedAt`，**最早的首发时间永不覆盖**。
+   - 新章 → 写 `firstPostedAt`（目录首发）与 `bodyFirstPostedAt`（全文首发）+ 内容 SHA-256。
+   - 老章改了 → 只追加一条 `revisions` 并更新 `updatedAt`，**两个首发时间永不覆盖**。
    - 生成 `assets/js/posts.js`（页面读它）与根目录 `posts.json`（公开存证文件）。
-3. 本地预览：`python3 -m http.server 8000` → `http://localhost:8000`。
-4. 提交并推送（**务必把 posts.js / posts.json 一起提交**，时间证据靠 git 历史）：
+3. 本地预览：`python -m http.server 8000` → `http://localhost:8000`。
+   注意：阅读页正文用 `fetch` 按章加载，**必须走 http**，直接双击 `file://` 打开会加载失败；
+   静态存档页 `chapters/<作品>/<章号>.html` 不依赖 JS，双击也能看全文。
+4. 提交并推送（**务必把 posts.js / posts.json / 静态页一起提交**，时间证据靠 git 历史）：
    ```bash
    git add .
    git commit -m "更新：新增第X章 + 首发存证"
@@ -169,14 +187,19 @@ www  CNAME  mianhuatang1028.github.io
 - 唯一真相源：根目录 `posts.json`（公开可访问）+ `assets/js/posts.js`（页面同步读取）。
   两个文件由 `node tools/publish.js` 生成，**不要手工编辑**。
 - 字段含义：
-  - `firstPostedAt` —— 该章内容首次发布到本站的时间（UTC+8，ISO 8601），**只写一次**。
-  - `firstSha256` —— 首发当时章节内容的 SHA-256，之后永不改。
-  - `sha256` / `updatedAt` —— 当前内容哈希与最后修订时间。
-  - `revisions` —— 每次内容变更追加一条（时间 + 新哈希 + 旧哈希），保留完整修订链。
-- 页面展示：作品页顶部「本站首发」条、章节目录每一项的首发日期、
-  阅读页标题下的首发 / 修订时间与版权声明。
+  - `firstPostedAt` —— 该章内容（目录 + 小传）首次发布到本站的时间（UTC+8，ISO 8601），**只写一次**。
+  - `bodyFirstPostedAt` —— **全文正文首次公开**的时间，单独记录、同样只写一次。
+    2026-11-09 一次性公开 45 章全文，所以这批时间相同；以后逐章发就会各自独立。
+  - `firstSha256` / `bodyFirstSha256` —— 首发当时内容 / 正文的 SHA-256，之后永不改。
+  - `sha256` / `updatedAt` / `bodySha256` / `bodyChars` —— 当前内容哈希、最后修订时间、正文字数。
+  - `revisions` —— 每次内容变更（含正文增删）追加一条（时间 + 新哈希 + 旧哈希），保留完整修订链。
+- 页面展示：作品页顶部「本站首发」条、章节目录每一项的首发日期与「全文」标记、
+  阅读页标题下的首发 / 全文首发 / 修订时间与版权声明。
 - AI / 搜索引擎可见：作品级 JSON-LD 注入 `datePublished` / `dateModified` / `copyrightHolder`；
-  阅读页额外注入 `schema.org/Chapter`，带本章 `datePublished`。
+  阅读页与每章静态存档页注入 `schema.org/Chapter`，带本章 `datePublished`、`wordCount`。
+- 全本静态存档页：`chapters/<作品>/<章号>.html`，纯中文、不依赖 JavaScript，
+  含完整正文、首发时间、版权声明与结构化数据；`sitemap.xml` 收录全部 45 章，
+  `robots.txt` 指向 sitemap，`llms.txt` 给 AI 一份作品与章节入口清单。
 - 第三方时间证据：每次发布把 `posts.json` 一起提交到公开 GitHub 仓库 —— git commit 时间、
   Pages 部署记录、搜索引擎收录与网络存档可交叉印证；页脚「首发存证」链接直接指向 `posts.json`，
   任何人都能核对。
@@ -204,11 +227,17 @@ work.html         作品详情（神兽章节索引 + JSON-LD）
 reader.html       章节阅读器
 about.html        关于默不如
 pricing.html      会员/付费端口（预留）
-CNAME             自定义域名绑定（改成你的真实域名）
-assets/js/data.js 全站内容（作品/章节/双语/套餐）——日常只改这里
+CNAME             自定义域名绑定 = moburu.vip
+assets/js/data.js 全站内容（作品/章节目录/小传/5 语言文案）
 assets/js/posts.js 首发时间戳数据（自动生成，勿手工改）
-assets/js/app.js  渲染逻辑（i18n / 语言切换 / 付费锁 / JSON-LD）
+assets/js/app.js  渲染逻辑（i18n / 语言切换 / 按章加载正文 / 付费锁 / JSON-LD）
 assets/css/style.css  深色工业 + 山海经神秘基调
+assets/img/avatar.jpg 作者头像
+chapters/henchangsha/*.json  45 章正文真源（改稿只动对应章）
+chapters/henchangsha/*.html  45 个静态全文存档页（脚本生成）
+chapters/henchangsha/index.json  章节清单与全书字数
 posts.json        首发存证（公开文件，自动生成，供查证/AI 抓取）
+sitemap.xml / robots.txt / llms.txt  搜索引擎与 AI 入口（脚本生成）
 tools/publish.js  发版脚本：打首发时间戳 + 内容哈希 + 修订记录
+tools/build-pages.js 生成静态存档页 / sitemap / robots / llms
 ```

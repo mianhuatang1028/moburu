@@ -356,3 +356,38 @@ html[dir="rtl"] .nav .links { order: 2; }
   .post-stamp { flex-direction: column; gap: 4px; }
   .provenance-bar { font-size: 12px; }
 }
+
+/* ---------- 全本正文（按章加载） ---------- */
+.novel-text { white-space: normal; }
+.novel-text p {
+  margin: 0 0 1.05em;
+  text-indent: 2em;
+  line-height: 2;
+  font-size: 17px;
+  color: var(--text);
+  word-break: break-word;
+}
+.novel-text p:last-child { margin-bottom: 0; }
+.ch-full { color: var(--gold); white-space: nowrap; }
+.archive-link {
+  margin-top: 28px; padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--text-dim);
+}
+.archive-link a, .archive .post-stamp a, .archive .archive-nav a {
+  color: var(--gold); border-bottom: 1px dotted var(--gold-dim);
+}
+/* 纯中文静态存档页（不依赖 JS，供搜索引擎 / AI 抓取全文） */
+.archive { max-width: 780px; }
+.archive .archive-nav {
+  display: flex; justify-content: space-between; gap: 16px;
+  margin: 26px 0 0; padding-top: 16px;
+  border-top: 1px solid var(--line); font-size: 14px;
+}
+.archive .archive-foot {
+  margin-top: 34px; font-size: 12px;
+  line-height: 1.9; color: var(--text-dim);
+}
+@media (max-width: 600px) {
+  .novel-text p { font-size: 16px; line-height: 1.9; }
+}

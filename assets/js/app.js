@@ -246,17 +246,19 @@ function renderWorkDetail(elId) {
 
   var chapters = ordered.map(function (c) {
     var locked = SHOW_MEMBER && c.locked && !MEMBER;
-    var cls = "ch-item" + (locked ? " locked" : (c.excerpt ? " has-excerpt" : ""));
+    var readable = w.fullText || c.excerpt;
+    var cls = "ch-item" + (locked ? " locked" : (readable ? " has-excerpt" : ""));
     var href = locked
       ? "pricing.html?work=" + esc(w.id) + "&ch=" + esc(c.num)
       : "reader.html?work=" + esc(w.id) + "&ch=" + esc(c.num);
     var go = locked
       ? '<span class="go lock">🔒 ' + esc(t("locked")) + '</span>'
-      : (c.excerpt ? '<span class="go">›</span>' : '<span class="go dim">…</span>');
+      : (readable ? '<span class="go">›</span>' : '<span class="go dim">…</span>');
     var pi = postInfo(w, c);
     var stamp = pi
       ? ' · <span class="ch-stamp">' + esc(t("firstPosted")) + ' ' + esc(fmtStamp(pi.firstPostedAt)) + '</span>'
       : '';
+    if (w.fullText) stamp += ' · <span class="ch-full">' + esc(t("fullTextBadge")) + '</span>';
     return '' +
       '<a class="' + cls + '" href="' + href + '">' +
         '<div class="beast">' + esc(beastName(c)) + '</div>' +
@@ -288,6 +290,16 @@ function renderWorkDetail(elId) {
 }
 
 /* ---------- 章节阅读器 ---------- */
+/* 正文按章存放在 chapters/<作品>/<章号>.json，按需加载，避免全站一次下载 20 万字 */
+function chapterBodyUrl(w, c) {
+  return "chapters/" + encodeURIComponent(w.id) + "/" + c.num + ".json";
+}
+function renderParagraphs(list) {
+  return '<div class="content novel-text">' +
+    (list || []).map(function (p) {
+      return '<p>' + esc(p).replace(/\n/g, "<br>") + "</p>";
+    }).join("") + "</div>";
+}
 function renderReader(elId) {
   var params = new URLSearchParams(location.search);
   var wid = params.get("work") || (WORKS[0] && WORKS[0].id);
@@ -304,16 +316,25 @@ function renderReader(elId) {
   var stampBar = pi
     ? '<div class="post-stamp"><span>' + esc(t("firstPostedFull")) + '：' +
         esc(fmtStamp(pi.firstPostedAt, true)) + ' (UTC+8)</span>' +
+      (pi.bodyFirstPostedAt
+        ? '<span>' + esc(t("fullTextPosted")) + '：' + esc(fmtStamp(pi.bodyFirstPostedAt, true)) + '</span>' : '') +
       ((pi.revisions && pi.revisions.length)
         ? '<span>' + esc(t("lastUpdated")) + '：' + esc(fmtStamp(pi.updatedAt || pi.firstPostedAt, true)) + '</span>' : '') +
       '<span>© ' + new Date().getFullYear() + ' ' + esc(SITE.author) + ' · ' + esc(t("footerRights")) + '</span></div>'
     : '';
   var bioBox = (c.bio && tv(c.bio)) ? '<div class="bio-box">' + esc(tv(c.bio)) + '</div>' : '';
+  var archive = w.fullText
+    ? '<div class="archive-link"><a href="chapters/' + esc(w.id) + '/' + esc(c.num) + '.html">' +
+        esc(t("archivePage")) + ' ›</a> · <a href="posts.json" target="_blank" rel="noopener">' +
+        esc(t("provenance")) + '</a></div>'
+    : '';
   var body;
   if (locked) {
     body = '<div class="content" style="color:var(--text-dim)">🔒 ' + esc(t("locked")) +
       '<br><br><a class="btn primary" href="pricing.html?work=' + esc(w.id) + '&ch=' + esc(c.num) + '">' +
       esc(t("becomeMember")) + '</a></div>';
+  } else if (w.fullText) {
+    body = '<div id="reader-body" class="content" style="color:var(--text-dim)">' + esc(t("loadingText")) + '</div>';
   } else if (c.excerpt) {
     body = '<div class="content">' + esc(tv(c.excerpt)) + '</div>' +
       '<div class="notice">' + esc(t("excerptNotice")) + '</div>';
@@ -330,8 +351,28 @@ function renderReader(elId) {
       stampBar +
       bioBox +
       body +
+      archive +
     '</div>';
   document.title = chapterTitle(c) + " - " + tv(w.title) + " - " + t("brand");
+
+  if (!locked && w.fullText && typeof fetch !== "function") {
+    var noFetch = document.getElementById("reader-body");
+    if (noFetch) noFetch.innerHTML = '<div class="notice">' + esc(t("textLoadFail")) + '</div>';
+  } else if (!locked && w.fullText) {
+    fetch(chapterBodyUrl(w, c))
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (data) {
+        var box = document.getElementById("reader-body");
+        if (!box) return;
+        if (!data.paragraphs || !data.paragraphs.length) throw new Error("empty");
+        box.outerHTML = renderParagraphs(data.paragraphs);
+      })
+      .catch(function () {
+        var box = document.getElementById("reader-body");
+        if (box) box.innerHTML = '<div class="notice">' + esc(t("textLoadFail")) + '</div>' +
+          (c.excerpt ? '<div class="content">' + esc(tv(c.excerpt)) + '</div>' : '');
+      });
+  }
 }
 
 /* ---------- 会员 / 付费端口（预留） ---------- */

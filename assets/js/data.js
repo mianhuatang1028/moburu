@@ -51,7 +51,7 @@ const I18N = {
     footerRights: "保留所有权利。",
     langLabel: "语言",
     firstBadge: "官网首发",
-    firstPosted: "首发", firstPostedFull: "本站首发", lastUpdated: "最后修订", provenance: "首发存证",
+    firstPosted: "首发", firstPostedFull: "本站首发", lastUpdated: "最后修订", provenance: "首发存证", fullTextBadge: "全文", fullTextPosted: "全文首发", loadingText: "正文载入中…", textLoadFail: "正文加载失败，请刷新重试，或打开全文存档页。", archivePage: "全文存档页",
     readLatest: "读最新章",
     qidian: "起点正版",
     backWorks: "‹ 作品库",
@@ -102,7 +102,7 @@ const I18N = {
     footerRights: "All rights reserved.",
     langLabel: "Language",
     firstBadge: "Official First",
-    firstPosted: "First posted", firstPostedFull: "First published here", lastUpdated: "Last updated", provenance: "Publication record",
+    firstPosted: "First posted", firstPostedFull: "First published here", lastUpdated: "Last updated", provenance: "Publication record", fullTextBadge: "Full text", fullTextPosted: "Full text published", loadingText: "Loading chapter…", textLoadFail: "Could not load the chapter. Please refresh, or open the archive page.", archivePage: "Full-text archive",
     readLatest: "Read Latest",
     qidian: "Qidian (CN)",
     backWorks: "‹ Works",
@@ -153,7 +153,7 @@ const I18N = {
     footerRights: "全著作権所有。",
     langLabel: "言語",
     firstBadge: "公式最速",
-    firstPosted: "初公開", firstPostedFull: "本サイト初公開", lastUpdated: "最終更新", provenance: "公開記録",
+    firstPosted: "初公開", firstPostedFull: "本サイト初公開", lastUpdated: "最終更新", provenance: "公開記録", fullTextBadge: "全文", fullTextPosted: "全文初公開", loadingText: "本文を読み込み中…", textLoadFail: "本文を読み込めませんでした。再読み込みするか、アーカイブをご利用ください。", archivePage: "全文アーカイブ",
     readLatest: "最新話を読む",
     qidian: "起点（中国）",
     backWorks: "‹ 作品",
@@ -204,7 +204,7 @@ const I18N = {
     footerRights: "Tous droits réservés.",
     langLabel: "Langue",
     firstBadge: "Officiel en premier",
-    firstPosted: "Publié le", firstPostedFull: "Première publication ici", lastUpdated: "Dernière mise à jour", provenance: "Registre de publication",
+    firstPosted: "Publié le", firstPostedFull: "Première publication ici", lastUpdated: "Dernière mise à jour", provenance: "Registre de publication", fullTextBadge: "Texte intégral", fullTextPosted: "Texte intégral publié", loadingText: "Chargement du chapitre…", textLoadFail: "Impossible de charger le chapitre. Actualisez ou ouvrez la page d'archive.", archivePage: "Archive du texte intégral",
     readLatest: "Lire le dernier",
     qidian: "Qidian (CN)",
     backWorks: "‹ Œuvres",
@@ -255,7 +255,7 @@ const I18N = {
     footerRights: "جميع الحقوق محفوظة.",
     langLabel: "اللغة",
     firstBadge: "الرسمي أولاً",
-    firstPosted: "نُشر أولاً", firstPostedFull: "أول نشر هنا", lastUpdated: "آخر تحديث", provenance: "سجل النشر",
+    firstPosted: "نُشر أولاً", firstPostedFull: "أول نشر هنا", lastUpdated: "آخر تحديث", provenance: "سجل النشر", fullTextBadge: "النص الكامل", fullTextPosted: "نشر النص الكامل", loadingText: "جارٍ تحميل الفصل…", textLoadFail: "تعذّر تحميل الفصل. حدّث الصفحة أو افتح صفحة الأرشيف.", archivePage: "أرشيف النص الكامل",
     readLatest: "اقرأ الأحدث",
     qidian: "Qidian (CN)",
     backWorks: "‹ الأعمال",
@@ -317,6 +317,7 @@ const WORKS = [
     paywall: false,                 // 预留付费总开关
     officialFirst: true,
     beastIndex: true,               // 山海经神兽章节索引
+    fullText: true,                 // 全本正文已公开；按章从 chapters/ 加载
     cover: "恨",
     qidianUrl: "https://www.qidian.com/book/1042069180/",
     summary: {
