@@ -43,7 +43,29 @@ function setLang(code) {
 }
 
 /* 取 UI 文案 */
-function t(key) { return (I18N[LANG] && I18N[LANG][key] != null) ? I18N[LANG][key] : (I18N.zh[key] || key); }
+/* 取当前语言的 UI 词条。支持点号路径（nav.home 这种嵌套键）。
+   回退链：当前语言 → 中文 → 空串。取不到时返回空串而不是键名，
+   否则页面会把 nav_home 这种内部键直接印在导航栏上。 */
+function _pick(pack, key) {
+  if (!pack) return null;
+  if (pack[key] != null) return pack[key];
+  if (key.indexOf(".") < 0) return null;
+  var cur = pack, parts = key.split(".");
+  for (var i = 0; i < parts.length; i++) {
+    if (cur == null) return null;
+    cur = cur[parts[i]];
+  }
+  return cur == null ? null : cur;
+}
+function t(key) {
+  var v = _pick(I18N[LANG], key);
+  if (v == null) v = _pick(I18N.zh, key);
+  if (v == null) {
+    if (typeof console !== "undefined" && console.warn) console.warn("[i18n] 缺少词条: " + key);
+    return "";
+  }
+  return v;
+}
 /* 取多语言内容字段（回退链：当前语言 → 中文原文，绝不回退英文，避免中英文混排） */
 function tv(obj) {
   if (obj == null) return "";
@@ -172,10 +194,10 @@ function renderNav() {
   var path = location.pathname.split("/").pop() || "index.html";
   function active(p) { return (path === p) ? " class=\"active\"" : ""; }
   var links =
-    '<a href="index.html"' + active("index.html") + '>' + t("nav_home") + '</a>' +
-    '<a href="works.html"' + active("works.html") + '>' + t("nav_works") + '</a>' +
-    '<a href="about.html"' + active("about.html") + '>' + t("nav_about") + '</a>' +
-    (SHOW_MEMBER ? '<a href="pricing.html"' + active("pricing.html") + '>' + t("nav_pricing") + '</a>' : '');
+    '<a href="index.html"' + active("index.html") + '>' + t("nav.home") + '</a>' +
+    '<a href="works.html"' + active("works.html") + '>' + t("nav.works") + '</a>' +
+    '<a href="about.html"' + active("about.html") + '>' + t("nav.about") + '</a>' +
+    (SHOW_MEMBER ? '<a href="pricing.html"' + active("pricing.html") + '>' + t("nav.pricing") + '</a>' : '');
   /* 语言切换器：五枚等宽胶囊，当前语言金底实心。
      title / aria-label 用完整语言名，缩写 EN、FR 也能被悬停和读屏说清。 */
   var sw = LANGS.map(function (l) {
@@ -375,38 +397,63 @@ function renderWorkDetail(elId) {
    必然有些名字塞不下 —— 这里量一次 18px 下的真实文字宽度，按比例缩字号；
    缩到 9px 仍放不下的（极长译名）退回显示章号，保证任何语言都不会出现
    「文字被方块切掉一半」的情况。 */
+/* 章节列表左侧的金色方块放的是各语言兽名：中文 2-3 字、罗马音 7-10 字母，
+   法/阿译名最长到 26 字符。方块尺寸固定必然有名字放不下 —— 做法是：
+   ① 先给整页方块算一个统一宽度（按最长的那条，夹在 52–76px 之间），保持左边缘对齐；
+   ② 每条再按自己的文字宽度单独缩字号，短的用满 18px、长的缩到刚好贴边；
+   ③ 18px 下超过 136px 的极长译名取首词（Neuf Nourrissons → Neuf），
+      首词仍放不下才退回两位章号。任何语言都不会出现文字被方块切掉。 */
 function fitBeastLabels(root) {
   if (!root || !root.querySelectorAll) return;
   var els = root.querySelectorAll(".ch-item .beast");
-  var BASE = 18, MIN = 9;
-  for (var i = 0; i < els.length; i++) {
-    var el = els[i];
-    var box = el.clientWidth - 8;              /* 去掉左右 padding，再留 2px 呼吸位，换字体也不顶边 */
-    if (box <= 0) continue;
-    /* 原文存一份：旋屏重算时要把可能已被换成章号的内容还原 */
-    var label = el.getAttribute("data-label");
+  var n = els.length;
+  if (!n) return;
+  var BASE = 18, MIN = 9, MINW = 52, MAXW = 76, PAD = 8, SLACK = 1, LIMIT = 136;
+  var vw = (typeof window !== "undefined" && window.innerWidth) || 0;
+  if (vw > 720) MINW = 58;
+
+  /* 量尺：临时插一个同款方块纯量文字宽度，量完立刻删掉 */
+  var probe = document.createElement("div");
+  probe.className = "beast";
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = "position:absolute;left:-9999px;top:0;width:auto;height:auto;" +
+    "visibility:hidden;display:inline-block;white-space:nowrap;padding:0;font-size:" + BASE + "px;";
+  root.appendChild(probe);
+  function measure(text) {
+    probe.textContent = text;
+    return probe.getBoundingClientRect().width;
+  }
+
+  var texts = [], widths = [], maxW = 0, i, el, label, w;
+  for (i = 0; i < n; i++) {
+    el = els[i];
+    label = el.getAttribute("data-label");
     if (label === null) { label = el.textContent; el.setAttribute("data-label", label); }
-    else el.textContent = label;
-    /* 必须先把字号钉在基准值上再量：手机断点里方块的 font-size 是 15px，
-       直接量会得到 15px 的宽度，再按 18px 基准换算就会整体偏大 20%。 */
-    el.style.fontSize = BASE + "px";
-    var range = document.createRange();
-    range.selectNodeContents(el);
-    var baseW = range.getBoundingClientRect().width;
-    if (!baseW) continue;
-    if (baseW <= box) continue;                /* 18px 就放得下，不动 */
-    var fs = Math.floor((BASE * box / baseW) * 10) / 10;
-    if (fs >= MIN) {
-      el.style.fontSize = fs + "px";
-    } else {
-      var num = parseInt(el.getAttribute("data-num"), 10);
-      if (!isNaN(num)) {
-        el.textContent = (num < 10 ? "0" : "") + num;
-        el.style.fontSize = "15px";
-      } else {
-        el.style.fontSize = MIN + "px";
-      }
+    w = measure(label);
+    if (w > LIMIT) {
+      var first = String(label).split(/\s+/)[0];
+      if (first && first !== label) { label = first; w = measure(label); }
     }
+    if (w > LIMIT) {
+      var num = parseInt(el.getAttribute("data-num"), 10);
+      if (!isNaN(num)) { label = (num < 10 ? "0" : "") + num; w = measure(label); }
+    }
+    texts[i] = label;
+    widths[i] = w;
+    if (w > maxW) maxW = w;
+  }
+  root.removeChild(probe);
+  if (!maxW) return;
+
+  var boxW = Math.max(MINW, Math.min(MAXW, Math.ceil(maxW + PAD + SLACK)));
+  var inner = boxW - PAD - SLACK;   /* 留 1px：字号按 0.1 取整会有亚像素误差 */
+  for (i = 0; i < n; i++) {
+    el = els[i];
+    el.textContent = texts[i];
+    el.style.width = boxW + "px";
+    el.style.height = boxW + "px";
+    var fs = widths[i] <= inner ? BASE : Math.floor((BASE * inner / widths[i]) * 10) / 10;
+    el.style.fontSize = Math.max(MIN, Math.min(BASE, fs)) + "px";
   }
 }
 

@@ -32,7 +32,7 @@ a { color: var(--gold); text-decoration: none; }
 a:hover { color: #ffd56b; }
 
 /* ---------- 顶部导航 ---------- */
-.nav {
+#nav {
   position: sticky;
   top: 0;
   z-index: 50;
@@ -46,20 +46,20 @@ a:hover { color: #ffd56b; }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.nav .brand {
+#nav .brand {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 2px;
   color: var(--text);
 }
-.nav .brand span { color: var(--gold); }
-.nav .links a {
+#nav .brand span { color: var(--gold); }
+#nav .links a {
   margin-left: 20px;
   color: var(--text-dim);
   font-size: 14px;
   transition: color .2s;
 }
-.nav .links a:hover, .nav .links a.active { color: var(--gold); }
+#nav .links a:hover, #nav .links a.active { color: var(--gold); }
 
 /* ---------- 容器 ---------- */
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
@@ -334,15 +334,16 @@ html[dir="rtl"] .lang-switch { margin-left: 0; margin-right: 18px; }
 }
 /* 阿拉伯语下，头像与文字排布保持自然（文字本身已 RTL） */
 html[dir="rtl"] .author-head { flex-direction: row-reverse; }
-html[dir="rtl"] .nav .links a { margin-left: 0; margin-right: 20px; }
-html[dir="rtl"] .nav .links { order: 2; }
+html[dir="rtl"] #nav .links a { margin-left: 0; margin-right: 20px; }
+/* 不要把 links 的 order 往后挪：语言组宽 100% 本身就会独占一行，
+   再调 order 会让阿语的导航链接掉到第三行，和中文/英文版面不一致 */
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 720px) {
   .hero h1 { font-size: 36px; }
   .hero-avatar { width: 72px; height: 72px; }
   .pillars { grid-template-columns: 1fr; }
-  .nav .links a { margin-left: 12px; font-size: 13px; }
+  #nav .links a { margin-left: 12px; font-size: 13px; }
   .lang-switch { gap: 5px; margin-left: 0; margin-top: 6px; width: 100%; justify-content: flex-start; }
   /* RTL 下原本还留着 margin-right:18px，配 width:100% 会把整页撑出 18px 横向滚动 */
   html[dir="rtl"] .lang-switch { margin-right: 0; }
