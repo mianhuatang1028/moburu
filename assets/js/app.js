@@ -408,9 +408,18 @@ function renderReader(elId) {
         ? '<span>' + esc(t("lastUpdated")) + '：' + esc(fmtStamp(pi.updatedAt || pi.firstPostedAt, true)) + '</span>' : '') +
       '<span>© ' + new Date().getFullYear() + ' ' + esc(authorDisplay()) + ' · ' + esc(t("footerRights")) + '</span></div>'
     : '';
-  /* 山海经神兽小传：严格取当前语言译本；该语言未译出时不回退中文，保持页面语言纯净 */
+  /* 山海经神兽：小传严格取当前语言译本；该语言未译出时不回退中文，保持页面语言纯净。
+     配图与语言无关，任何语言页面都显示同一张（BEAST_IMAGES 登记有图的章号）。 */
   var bioText = (c.bio && typeof c.bio === "object") ? (c.bio[LANG] || "") : "";
-  var bioBox = bioText ? '<div class="bio-box">' + esc(bioText) + '</div>' : '';
+  var beastFig = (BEAST_IMAGES.indexOf(c.num) >= 0)
+    ? '<figure class="beast-fig"><img src="assets/img/beasts/' +
+        (c.num < 10 ? "0" : "") + c.num + '.webp" alt="' + esc(beastName(c)) +
+        '" width="800" height="1148" loading="lazy" decoding="async"></figure>'
+    : "";
+  var bioBox = (beastFig || bioText)
+    ? '<div class="beast-panel">' + beastFig +
+      (bioText ? '<div class="beast-bio">' + esc(bioText) + '</div>' : '') + '</div>'
+    : "";
   var transNote = (LANG !== "zh" && !hasTranslation(c, LANG) && w.fullText)
     ? '<div class="trans-note">' + esc(t("translationMissing")) + '</div>' : '';
   var archiveFile = c.num + (hasTranslation(c, LANG) ? "." + LANG : "") + ".html";

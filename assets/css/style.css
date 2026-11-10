@@ -372,6 +372,31 @@ html[dir="rtl"] .nav .links { order: 2; }
   color: var(--text-dim); font-size: 12px;
 }
 .post-stamp span:first-child { color: var(--gold); }
+/* ---------- 山海经神兽图鉴（配图 + 小传） ----------
+   图与语言无关，所有语言版本共用；竖向布局：图居中小传在下，手机端一样适用。
+   图本身是墨黑底暗金线描，与站点同一套色，只加一层极淡金边收住边缘。 */
+.beast-panel {
+  margin: 0 0 34px; padding: 22px 20px 18px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  text-align: center;
+}
+.beast-fig { margin: 0 auto 18px; width: 264px; max-width: 100%; }
+.beast-fig img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid rgba(185, 146, 58, .34);
+  background: #000;
+}
+.beast-bio {
+  color: var(--text-dim); font-size: 14px; line-height: 1.95;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  .beast-panel { padding: 16px 14px 14px; margin-bottom: 26px; }
+  .beast-fig { width: 232px; margin-bottom: 14px; }
+  .beast-bio { font-size: 13.5px; line-height: 1.9; }
+}
+
 .bio-box {
   margin: 0 0 30px; padding: 16px 18px;
   border: 1px solid var(--line);
