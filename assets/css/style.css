@@ -119,7 +119,8 @@ h2 { font-size: 26px; margin: 0 0 8px; }
 /* ---------- 作品卡片网格 ---------- */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  /* min(100%, 300px)：320px 小屏下可用宽度不到 300px，写死 300 会把卡片顶出屏幕 */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 22px;
 }
 .card {
@@ -165,6 +166,9 @@ h2 { font-size: 26px; margin: 0 0 8px; }
 .first-badge {
   font-size: 11px; color: var(--red); border: 1px solid var(--red);
   padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+  /* 徽章随文字撑开、整体换行，绝不折成两行后在行内被裁掉 */
+  display: inline-block; vertical-align: middle;
+  white-space: nowrap; max-width: 100%;
 }
 
 /* ---------- IP 理念 ---------- */
@@ -212,11 +216,18 @@ h2 { font-size: 26px; margin: 0 0 8px; }
   background: var(--bg-soft);
 }
 .ch-item .beast {
-  width: 54px; height: 54px; flex: none;
+  width: 58px; height: 58px; flex: none;
   display: flex; align-items: center; justify-content: center;
   border-radius: 8px;
   background: linear-gradient(135deg, var(--gold), var(--gold-dim));
   color: #1a1408; font-size: 18px; font-weight: 700;
+  /* 方块里是各语言兽名：中文 2-3 字、罗马音 7-9 字母、法阿译名可到 26 字符。
+     固定方块装不下，字号由 fitBeastLabels() 按实测宽度逐条下调；
+     这里禁止折行、不收 letter-spacing，避免任何一侧被方块切掉。 */
+  padding: 0 2px;
+  white-space: nowrap;
+  letter-spacing: 0;
+  line-height: 1;
 }
 .ch-item .meta { flex: 1; min-width: 0; }   /* min-width:0 必须写：否则副标题里 nowrap 的徽章会把整行撑溢出，标题右侧被裁 */
 .ch-item .meta .t { font-size: 15px; }
@@ -333,11 +344,15 @@ html[dir="rtl"] .nav .links { order: 2; }
   .pillars { grid-template-columns: 1fr; }
   .nav .links a { margin-left: 12px; font-size: 13px; }
   .lang-switch { gap: 5px; margin-left: 0; margin-top: 6px; width: 100%; justify-content: flex-start; }
+  /* RTL 下原本还留着 margin-right:18px，配 width:100% 会把整页撑出 18px 横向滚动 */
+  html[dir="rtl"] .lang-switch { margin-right: 0; }
   .lang-btn { width: 56px; padding: 6px 0; font-size: 12px; }
   .author-head .avatar { width: 84px; height: 84px; }
+  /* 付费套餐：手机上改单列，避免三栏卡在 390px 里互相挤压溢出 */
+  .pricing .plans { grid-template-columns: 1fr; gap: 14px; }
   /* 章节列表：缩窄神兽块、腾出标题宽度；整行可点，箭头省掉 */
   .ch-item { padding: 10px 12px; gap: 10px; align-items: flex-start; }
-  .ch-item .beast { width: 44px; height: 44px; font-size: 15px; }
+  .ch-item .beast { width: 52px; height: 52px; font-size: 15px; }
   .ch-item .meta .t { font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
   .ch-item .meta .b { font-size: 11px; line-height: 1.6; }
   .ch-item .go { display: none; }

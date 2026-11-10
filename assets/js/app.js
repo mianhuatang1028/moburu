@@ -340,7 +340,7 @@ function renderWorkDetail(elId) {
       stamp += ' · <span class="ch-tr">' + esc(t("translationBadge")) + '</span>';
     return '' +
       '<a class="' + cls + '" href="' + href + '">' +
-        '<div class="beast">' + esc(beastName(c)) + '</div>' +
+        '<div class="beast" data-num="' + esc(c.num) + '">' + esc(beastName(c)) + '</div>' +
         '<div class="meta"><div class="t">' + esc(chapterTitle(c)) + '</div>' +
         '<div class="b">' + (w.beastIndex ? (esc(t("chIndexSub").replace("。", "")) + ' · ' + esc(beastName(c))) : esc(chapterTitle(c))) + stamp + '</div></div>' +
         go +
@@ -367,10 +367,63 @@ function renderWorkDetail(elId) {
       '<div class="ch-list">' + chapters + '</div>' +
     '</div>';
   document.title = tv(w.title) + " - " + t("brand");
+  fitBeastLabels(el);
 }
 
-/* ---------- 章节阅读器 ---------- */
-/* 正文按章存放在 chapters/<作品>/<章号>.json，按需加载，避免全站一次下载 20 万字 */
+/* 章节列表左侧的金色方块里放的是各语言兽名：中文 2-3 字、罗马音 7-9 字母，
+   法/阿译名最长到 26 字符（L'Oiseau aux ailes jumelles）。方块尺寸固定，
+   必然有些名字塞不下 —— 这里量一次 18px 下的真实文字宽度，按比例缩字号；
+   缩到 9px 仍放不下的（极长译名）退回显示章号，保证任何语言都不会出现
+   「文字被方块切掉一半」的情况。 */
+function fitBeastLabels(root) {
+  if (!root || !root.querySelectorAll) return;
+  var els = root.querySelectorAll(".ch-item .beast");
+  var BASE = 18, MIN = 9;
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    var box = el.clientWidth - 8;              /* 去掉左右 padding，再留 2px 呼吸位，换字体也不顶边 */
+    if (box <= 0) continue;
+    /* 原文存一份：旋屏重算时要把可能已被换成章号的内容还原 */
+    var label = el.getAttribute("data-label");
+    if (label === null) { label = el.textContent; el.setAttribute("data-label", label); }
+    else el.textContent = label;
+    /* 必须先把字号钉在基准值上再量：手机断点里方块的 font-size 是 15px，
+       直接量会得到 15px 的宽度，再按 18px 基准换算就会整体偏大 20%。 */
+    el.style.fontSize = BASE + "px";
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var baseW = range.getBoundingClientRect().width;
+    if (!baseW) continue;
+    if (baseW <= box) continue;                /* 18px 就放得下，不动 */
+    var fs = Math.floor((BASE * box / baseW) * 10) / 10;
+    if (fs >= MIN) {
+      el.style.fontSize = fs + "px";
+    } else {
+      var num = parseInt(el.getAttribute("data-num"), 10);
+      if (!isNaN(num)) {
+        el.textContent = (num < 10 ? "0" : "") + num;
+        el.style.fontSize = "15px";
+      } else {
+        el.style.fontSize = MIN + "px";
+      }
+    }
+  }
+}
+
+/* 旋屏 / 改窗口宽度时方块会在 54px 与 44px 之间切换，字号要跟着重算一遍 */
+(function () {
+  if (typeof window === "undefined" || !window.addEventListener) return;  /* 假 DOM 环境（回归脚本）跳过 */
+  var timer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var list = document.querySelector(".ch-list");
+      if (list && list.parentNode) fitBeastLabels(list.parentNode);
+    }, 180);
+  });
+})();
+
+/* ---------- 章节阅读器 ---------- *//* 正文按章存放在 chapters/<作品>/<章号>.json，按需加载，避免全站一次下载 20 万字 */
 function chapterBodyUrl(w, c) {
   var suffix = hasTranslation(c, LANG) ? "." + LANG : "";
   return "chapters/" + encodeURIComponent(w.id) + "/" + c.num + suffix + ".json";
