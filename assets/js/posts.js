@@ -7,7 +7,7 @@ const POST_LOG = {
   "rules": "firstPostedAt（章节目录）、bodyFirstPostedAt（中文全文）、translations[lang].firstPostedAt（各语言译本）各自只在首次出现时写入，之后永不覆盖；内容变更只追加 revisions 与 updatedAt。sha256 含中文正文与各语言译本哈希。",
   "verification": "本文件与 assets/js/posts.js 随每次发布一并提交到公开 GitHub 仓库。git commit 时间、GitHub Pages 部署记录、搜索引擎收录与网络存档（如 Wayback Machine）共同构成第三方可核验的时间证据；sha256 为发布当时章节内容的哈希。",
   "copyright": "© 2026 默不如zZZ. All rights reserved. / 保留所有权利。",
-  "generatedAt": "2026-11-22T01:00:14+08:00",
+  "generatedAt": "2026-11-22T23:16:26+08:00",
   "works": {
     "henchangsha": {
       "0": {
@@ -6262,6 +6262,57 @@ const POST_LOG = {
                 "chars": 17575
               }
             ]
+          }
+        }
+      },
+      "58": {
+        "num": 58,
+        "name": "何罗",
+        "firstPostedAt": "2026-11-22T23:16:26+08:00",
+        "firstSha256": "8f181e0fe65ddf3abb73731fe43337b5e6e4cc10a87ca14f82f32cef9de71d6f",
+        "sha256": "8f181e0fe65ddf3abb73731fe43337b5e6e4cc10a87ca14f82f32cef9de71d6f",
+        "updatedAt": "2026-11-22T23:16:26+08:00",
+        "revisions": [],
+        "bodyFirstPostedAt": "2026-11-22T23:16:26+08:00",
+        "bodyFirstSha256": "bd355b9b48cab5e72915c68679f901ba6505634b924ad1aec8b386209c9f08f3",
+        "bodySha256": "bd355b9b48cab5e72915c68679f901ba6505634b924ad1aec8b386209c9f08f3",
+        "bodyChars": 5232,
+        "translations": {
+          "en": {
+            "firstPostedAt": "2026-11-22T23:16:26+08:00",
+            "firstSha256": "2e71aa77ff30e3894b101a0b60a00be43a13c91d0b9302535ece6e0c51236f9e",
+            "sha256": "2e71aa77ff30e3894b101a0b60a00be43a13c91d0b9302535ece6e0c51236f9e",
+            "updatedAt": "2026-11-22T23:16:26+08:00",
+            "chars": 16442,
+            "paragraphs": 111,
+            "revisions": []
+          },
+          "ja": {
+            "firstPostedAt": "2026-11-22T23:16:26+08:00",
+            "firstSha256": "9bfd50f1d94f47c5175bcf3c05066a6afa29788925823efbaa114b9aec0b70b0",
+            "sha256": "9bfd50f1d94f47c5175bcf3c05066a6afa29788925823efbaa114b9aec0b70b0",
+            "updatedAt": "2026-11-22T23:16:26+08:00",
+            "chars": 7585,
+            "paragraphs": 111,
+            "revisions": []
+          },
+          "fr": {
+            "firstPostedAt": "2026-11-22T23:16:26+08:00",
+            "firstSha256": "18c9aeca30e34b02da2a6612a7aeadaa72d33a2f41e764e1ac52471094524a64",
+            "sha256": "18c9aeca30e34b02da2a6612a7aeadaa72d33a2f41e764e1ac52471094524a64",
+            "updatedAt": "2026-11-22T23:16:26+08:00",
+            "chars": 20967,
+            "paragraphs": 111,
+            "revisions": []
+          },
+          "ar": {
+            "firstPostedAt": "2026-11-22T23:16:26+08:00",
+            "firstSha256": "5378e2a9865a805efa1875ddeb13a470f92178deddd504fed7f9460f181a6f38",
+            "sha256": "5378e2a9865a805efa1875ddeb13a470f92178deddd504fed7f9460f181a6f38",
+            "updatedAt": "2026-11-22T23:16:26+08:00",
+            "chars": 16625,
+            "paragraphs": 111,
+            "revisions": []
           }
         }
       }

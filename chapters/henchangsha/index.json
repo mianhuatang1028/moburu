@@ -2,8 +2,8 @@
  "work": "henchangsha",
  "title": "恨长沙",
  "author": "默不如",
- "chapterCount": 58,
- "totalChars": 260907,
+ "chapterCount": 59,
+ "totalChars": 266139,
  "chapters": [
   {
    "num": 0,
@@ -468,6 +468,14 @@
    "chars": 5599,
    "paragraphs": 89,
    "file": "57.json"
+  },
+  {
+   "num": 58,
+   "title": "第五十八章 何罗",
+   "beast": "何罗",
+   "chars": 5232,
+   "paragraphs": 111,
+   "file": "58.json"
   }
  ]
 }
