@@ -7,7 +7,7 @@ const POST_LOG = {
   "rules": "firstPostedAt（章节目录）、bodyFirstPostedAt（中文全文）、translations[lang].firstPostedAt（各语言译本）各自只在首次出现时写入，之后永不覆盖；内容变更只追加 revisions 与 updatedAt。sha256 含中文正文与各语言译本哈希。",
   "verification": "本文件与 assets/js/posts.js 随每次发布一并提交到公开 GitHub 仓库。git commit 时间、GitHub Pages 部署记录、搜索引擎收录与网络存档（如 Wayback Machine）共同构成第三方可核验的时间证据；sha256 为发布当时章节内容的哈希。",
   "copyright": "© 2026 默不如zZZ. All rights reserved. / 保留所有权利。",
-  "generatedAt": "2026-11-22T23:16:26+08:00",
+  "generatedAt": "2026-11-23T14:44:30+08:00",
   "works": {
     "henchangsha": {
       "0": {
@@ -6312,6 +6312,108 @@ const POST_LOG = {
             "updatedAt": "2026-11-22T23:16:26+08:00",
             "chars": 16625,
             "paragraphs": 111,
+            "revisions": []
+          }
+        }
+      },
+      "59": {
+        "num": 59,
+        "name": "䑏疏",
+        "firstPostedAt": "2026-11-23T14:44:30+08:00",
+        "firstSha256": "f56ef863078220ed70d78e65c860c05aa053606968c04c87efa5cb6ecc19b392",
+        "sha256": "f56ef863078220ed70d78e65c860c05aa053606968c04c87efa5cb6ecc19b392",
+        "updatedAt": "2026-11-23T14:44:30+08:00",
+        "revisions": [],
+        "bodyFirstPostedAt": "2026-11-23T14:44:30+08:00",
+        "bodyFirstSha256": "7a7731ae7840ac2373c915d17df7ee88aa1c7f2fae03e2a9dec428575fda3f7a",
+        "bodySha256": "7a7731ae7840ac2373c915d17df7ee88aa1c7f2fae03e2a9dec428575fda3f7a",
+        "bodyChars": 4202,
+        "translations": {
+          "en": {
+            "firstPostedAt": "2026-11-23T14:44:30+08:00",
+            "firstSha256": "21eeca962c6076d5ad022f50090613f3486930960785d27048ad2caf2b47738e",
+            "sha256": "21eeca962c6076d5ad022f50090613f3486930960785d27048ad2caf2b47738e",
+            "updatedAt": "2026-11-23T14:44:30+08:00",
+            "chars": 13820,
+            "paragraphs": 103,
+            "revisions": []
+          },
+          "ja": {
+            "firstPostedAt": "2026-11-23T14:44:30+08:00",
+            "firstSha256": "25a8e123f433d80a286ed35f0fc4b7d708f7d59709abfe47d6647ae168438d0d",
+            "sha256": "25a8e123f433d80a286ed35f0fc4b7d708f7d59709abfe47d6647ae168438d0d",
+            "updatedAt": "2026-11-23T14:44:30+08:00",
+            "chars": 6112,
+            "paragraphs": 103,
+            "revisions": []
+          },
+          "fr": {
+            "firstPostedAt": "2026-11-23T14:44:30+08:00",
+            "firstSha256": "991580f95f4cb0120cc2da09484b3f0062bfe9e4cc258cf1f280b3a885aaa43a",
+            "sha256": "991580f95f4cb0120cc2da09484b3f0062bfe9e4cc258cf1f280b3a885aaa43a",
+            "updatedAt": "2026-11-23T14:44:30+08:00",
+            "chars": 15987,
+            "paragraphs": 103,
+            "revisions": []
+          },
+          "ar": {
+            "firstPostedAt": "2026-11-23T14:44:30+08:00",
+            "firstSha256": "2c0a76a0b5ac18ecf76f93c2a82cd91493bff02365b4ba57d405bdcd679af3ec",
+            "sha256": "2c0a76a0b5ac18ecf76f93c2a82cd91493bff02365b4ba57d405bdcd679af3ec",
+            "updatedAt": "2026-11-23T14:44:30+08:00",
+            "chars": 13337,
+            "paragraphs": 103,
+            "revisions": []
+          }
+        }
+      },
+      "60": {
+        "num": 60,
+        "name": "乘黄",
+        "firstPostedAt": "2026-11-23T14:44:30+08:00",
+        "firstSha256": "cfa28ab4834cd3cc7a01741ec835cff16f1ad3f25cbf418249d1453e1734a97b",
+        "sha256": "cfa28ab4834cd3cc7a01741ec835cff16f1ad3f25cbf418249d1453e1734a97b",
+        "updatedAt": "2026-11-23T14:44:30+08:00",
+        "revisions": [],
+        "bodyFirstPostedAt": "2026-11-23T14:44:30+08:00",
+        "bodyFirstSha256": "cfe4a84312e4bc10706f13969c772b6b2ff77f10176228070e31640e782488bd",
+        "bodySha256": "cfe4a84312e4bc10706f13969c772b6b2ff77f10176228070e31640e782488bd",
+        "bodyChars": 3048,
+        "translations": {
+          "en": {
+            "firstPostedAt": "2026-11-23T14:44:30+08:00",
+            "firstSha256": "6103d8477e4f8f9dd663f6b409f690d561425bbc7a673bc0c88591d7d6bcc328",
+            "sha256": "6103d8477e4f8f9dd663f6b409f690d561425bbc7a673bc0c88591d7d6bcc328",
+            "updatedAt": "2026-11-23T14:44:30+08:00",
+            "chars": 10756,
+            "paragraphs": 65,
+            "revisions": []
+          },
+          "ja": {
+            "firstPostedAt": "2026-11-23T14:44:30+08:00",
+            "firstSha256": "eb834783445d007997a6109e707b360043614bfbcc86d5cc538667389e2da59f",
+            "sha256": "eb834783445d007997a6109e707b360043614bfbcc86d5cc538667389e2da59f",
+            "updatedAt": "2026-11-23T14:44:30+08:00",
+            "chars": 4418,
+            "paragraphs": 65,
+            "revisions": []
+          },
+          "fr": {
+            "firstPostedAt": "2026-11-23T14:44:30+08:00",
+            "firstSha256": "4fa8f81472b3073453368685f4ae7d437294a40c8370d0f3884caca3cea958a3",
+            "sha256": "4fa8f81472b3073453368685f4ae7d437294a40c8370d0f3884caca3cea958a3",
+            "updatedAt": "2026-11-23T14:44:30+08:00",
+            "chars": 13034,
+            "paragraphs": 65,
+            "revisions": []
+          },
+          "ar": {
+            "firstPostedAt": "2026-11-23T14:44:30+08:00",
+            "firstSha256": "e46a3965f28db9ee4da8978dc8bd94df25a14db1bac3159419b3cdd37aa1bc8e",
+            "sha256": "e46a3965f28db9ee4da8978dc8bd94df25a14db1bac3159419b3cdd37aa1bc8e",
+            "updatedAt": "2026-11-23T14:44:30+08:00",
+            "chars": 10418,
+            "paragraphs": 65,
             "revisions": []
           }
         }

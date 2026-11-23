@@ -2,8 +2,8 @@
  "work": "henchangsha",
  "title": "恨长沙",
  "author": "默不如",
- "chapterCount": 59,
- "totalChars": 266139,
+ "chapterCount": 61,
+ "totalChars": 273389,
  "chapters": [
   {
    "num": 0,
@@ -476,6 +476,22 @@
    "chars": 5232,
    "paragraphs": 111,
    "file": "58.json"
+  },
+  {
+   "num": 59,
+   "title": "第五十九章 䑏疏",
+   "beast": "䑏疏",
+   "chars": 4202,
+   "paragraphs": 103,
+   "file": "59.json"
+  },
+  {
+   "num": 60,
+   "title": "第六十章　乘黄",
+   "beast": "乘黄",
+   "chars": 3048,
+   "paragraphs": 65,
+   "file": "60.json"
   }
  ]
 }
