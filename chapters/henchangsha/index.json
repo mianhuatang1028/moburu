@@ -3,7 +3,7 @@
   "title": "恨长沙",
   "author": "默不如",
   "chapterCount": 61,
-  "totalChars": 276460,
+  "totalChars": 280433,
   "chapters": [
     {
       "num": 0,
@@ -177,7 +177,7 @@
       "num": 21,
       "title": "第二十一章 陵鱼",
       "beast": "陵鱼",
-      "chars": 4393,
+      "chars": 4394,
       "paragraphs": 26,
       "file": "21.json"
     },
@@ -193,7 +193,7 @@
       "num": 23,
       "title": "第二十三章 鹿蜀",
       "beast": "鹿蜀",
-      "chars": 2370,
+      "chars": 2371,
       "paragraphs": 55,
       "file": "23.json"
     },
@@ -449,8 +449,8 @@
       "num": 55,
       "title": "第五十五章 鵸䳜",
       "beast": "鵸䳜",
-      "chars": 5469,
-      "paragraphs": 81,
+      "chars": 9440,
+      "paragraphs": 129,
       "file": "55.json"
     },
     {
