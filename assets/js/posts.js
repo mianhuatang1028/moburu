@@ -7,7 +7,7 @@ const POST_LOG = {
   "rules": "firstPostedAt（章节目录）、bodyFirstPostedAt（中文全文）、translations[lang].firstPostedAt（各语言译本）各自只在首次出现时写入，之后永不覆盖；内容变更只追加 revisions 与 updatedAt。sha256 含中文正文与各语言译本哈希。",
   "verification": "本文件与 assets/js/posts.js 随每次发布一并提交到公开 GitHub 仓库。git commit 时间、GitHub Pages 部署记录、搜索引擎收录与网络存档（如 Wayback Machine）共同构成第三方可核验的时间证据；sha256 为发布当时章节内容的哈希。",
   "copyright": "© 2026 默不如zZZ. All rights reserved. / 保留所有权利。",
-  "generatedAt": "2026-11-29T01:32:59+08:00",
+  "generatedAt": "2026-11-29T01:51:43+08:00",
   "works": {
     "henchangsha": {
       "0": {
@@ -3656,8 +3656,8 @@ const POST_LOG = {
         "name": "妺",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "8aa57b56790217f8fa838fed45d120a991333b2f842a1bbe471729e71917faa3",
-        "sha256": "1530b7d8bd3d84896fb53ad1fc0fa9d0593ed9e79577c0871ae11c1adcf999d8",
-        "updatedAt": "2026-11-29T01:32:59+08:00",
+        "sha256": "e5671259396285e9d8c9ea0c09743657b7a4ae45c5454e5089da0bf8c80f68de",
+        "updatedAt": "2026-11-29T01:51:43+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -3714,6 +3714,13 @@ const POST_LOG = {
             "previousSha256": "3bd93aab8382b372bd37d559fca9f209aad8bf1bfc52652ce84bb65c0eb39786",
             "bodySha256": "84d99200c5743f798b3a89958193cbf8afcc56831aa60d87f1a49825ba6f618e",
             "bodyChars": 7455
+          },
+          {
+            "at": "2026-11-29T01:51:43+08:00",
+            "sha256": "e5671259396285e9d8c9ea0c09743657b7a4ae45c5454e5089da0bf8c80f68de",
+            "previousSha256": "1530b7d8bd3d84896fb53ad1fc0fa9d0593ed9e79577c0871ae11c1adcf999d8",
+            "bodySha256": "84d99200c5743f798b3a89958193cbf8afcc56831aa60d87f1a49825ba6f618e",
+            "bodyChars": 7455
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
@@ -3724,8 +3731,8 @@ const POST_LOG = {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
             "firstSha256": "2a5653935082961dd4ec7fdceee1e4571cef84f769f0f8458295cefd832f5a93",
-            "sha256": "513c148e8aa083b43477c91512d7ef00076f8e33791c5640f7079710f23fd2a7",
-            "updatedAt": "2026-11-13T00:42:51+08:00",
+            "sha256": "ff2dd6235e1c4fc0b24a4da6080a425b49b8bc1972e1da610c7cb67ea5c559da",
+            "updatedAt": "2026-11-29T01:51:43+08:00",
             "chars": 27178,
             "paragraphs": 129,
             "revisions": [
@@ -3758,14 +3765,20 @@ const POST_LOG = {
                 "sha256": "513c148e8aa083b43477c91512d7ef00076f8e33791c5640f7079710f23fd2a7",
                 "previousSha256": "2ceceaa82c031ba42a031a58336c6b6e2a7493b36e71dab80e46301584a631de",
                 "chars": 27178
+              },
+              {
+                "at": "2026-11-29T01:51:43+08:00",
+                "sha256": "ff2dd6235e1c4fc0b24a4da6080a425b49b8bc1972e1da610c7cb67ea5c559da",
+                "previousSha256": "513c148e8aa083b43477c91512d7ef00076f8e33791c5640f7079710f23fd2a7",
+                "chars": 27178
               }
             ]
           },
           "ar": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
             "firstSha256": "24ad4f4f178284611b26f40d7d9c89626bff7970a880b71e569d5de775d008f4",
-            "sha256": "90958be1e7ec50fc7ba01786d1b7d9d110b99c8f343a5d842e0bc99da0ed1a94",
-            "updatedAt": "2026-11-13T00:42:51+08:00",
+            "sha256": "cc5051aeb190ba668cc98db97ae42534a5ed957b0e254594aa5168dda9a62e04",
+            "updatedAt": "2026-11-29T01:51:43+08:00",
             "chars": 18038,
             "paragraphs": 129,
             "revisions": [
@@ -3780,14 +3793,20 @@ const POST_LOG = {
                 "sha256": "90958be1e7ec50fc7ba01786d1b7d9d110b99c8f343a5d842e0bc99da0ed1a94",
                 "previousSha256": "dc470024b2b3005b698937151921264ddc115fb810a303e5ce94faa989724f3a",
                 "chars": 18038
+              },
+              {
+                "at": "2026-11-29T01:51:43+08:00",
+                "sha256": "cc5051aeb190ba668cc98db97ae42534a5ed957b0e254594aa5168dda9a62e04",
+                "previousSha256": "90958be1e7ec50fc7ba01786d1b7d9d110b99c8f343a5d842e0bc99da0ed1a94",
+                "chars": 18038
               }
             ]
           },
           "en": {
             "firstPostedAt": "2026-11-10T09:40:11+08:00",
             "firstSha256": "cdad50a672898c76e13f4c37872cba01532bfd4758f2137e8587446a71cfa9e0",
-            "sha256": "cd6ee7cd7f5c97039cf9ea85fc0cc2becfcf2020c277b5631a16ae9e6a3abfcc",
-            "updatedAt": "2026-11-12T16:39:19+08:00",
+            "sha256": "0a4c3b097edade9e17b4eb778097e802cfc61d4c0c6db45c93b76a0f072df533",
+            "updatedAt": "2026-11-29T01:51:43+08:00",
             "chars": 26748,
             "paragraphs": 129,
             "revisions": [
@@ -3796,17 +3815,30 @@ const POST_LOG = {
                 "sha256": "cd6ee7cd7f5c97039cf9ea85fc0cc2becfcf2020c277b5631a16ae9e6a3abfcc",
                 "previousSha256": "cdad50a672898c76e13f4c37872cba01532bfd4758f2137e8587446a71cfa9e0",
                 "chars": 26748
+              },
+              {
+                "at": "2026-11-29T01:51:43+08:00",
+                "sha256": "0a4c3b097edade9e17b4eb778097e802cfc61d4c0c6db45c93b76a0f072df533",
+                "previousSha256": "cd6ee7cd7f5c97039cf9ea85fc0cc2becfcf2020c277b5631a16ae9e6a3abfcc",
+                "chars": 26748
               }
             ]
           },
           "ja": {
             "firstPostedAt": "2026-11-13T00:42:51+08:00",
             "firstSha256": "5d188b4f8239c5e168a9ca9f0c9197cc035a838fca41ebfc4f6a465934675921",
-            "sha256": "5d188b4f8239c5e168a9ca9f0c9197cc035a838fca41ebfc4f6a465934675921",
-            "updatedAt": "2026-11-13T00:42:51+08:00",
+            "sha256": "81ed8a4934f17098dd654a6d809abca66b288a6f0b5d59da12121a73158cd386",
+            "updatedAt": "2026-11-29T01:51:43+08:00",
             "chars": 9707,
             "paragraphs": 129,
-            "revisions": []
+            "revisions": [
+              {
+                "at": "2026-11-29T01:51:43+08:00",
+                "sha256": "81ed8a4934f17098dd654a6d809abca66b288a6f0b5d59da12121a73158cd386",
+                "previousSha256": "5d188b4f8239c5e168a9ca9f0c9197cc035a838fca41ebfc4f6a465934675921",
+                "chars": 9707
+              }
+            ]
           }
         }
       },
