@@ -5,7 +5,7 @@
   "rules": "firstPostedAt（章节目录）、bodyFirstPostedAt（中文全文）、translations[lang].firstPostedAt（各语言译本）各自只在首次出现时写入，之后永不覆盖；内容变更只追加 revisions 与 updatedAt。sha256 含中文正文与各语言译本哈希。",
   "verification": "本文件与 assets/js/posts.js 随每次发布一并提交到公开 GitHub 仓库。git commit 时间、GitHub Pages 部署记录、搜索引擎收录与网络存档（如 Wayback Machine）共同构成第三方可核验的时间证据；sha256 为发布当时章节内容的哈希。",
   "copyright": "© 2026 默不如zZZ. All rights reserved. / 保留所有权利。",
-  "generatedAt": "2026-11-27T22:19:19+08:00",
+  "generatedAt": "2026-11-29T01:32:59+08:00",
   "works": {
     "henchangsha": {
       "0": {
@@ -2751,8 +2751,8 @@
         "name": "鹿蜀",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "6609689d3e1b3451fab6debf3402e7da45f3c5dfcf00c82971dd4e9c3af1a454",
-        "sha256": "5f4177a28247ecdcfffa1381f4596aee79c52517dd2dced4a7795ca0b310c822",
-        "updatedAt": "2026-11-27T22:19:19+08:00",
+        "sha256": "7f241c996be41376af4062301a33d5e793274b0d3a91079eba28ae7ede06e02f",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -2795,12 +2795,19 @@
             "previousSha256": "883d8d93501a3425d6361381fe4816e0443eba0f9fe97e17c8b5f351b4451910",
             "bodySha256": "777a02f446a58f65ca19e37a57b434a933d99e0a0cdcb34ba182b94af4b79bb9",
             "bodyChars": 2371
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "7f241c996be41376af4062301a33d5e793274b0d3a91079eba28ae7ede06e02f",
+            "previousSha256": "5f4177a28247ecdcfffa1381f4596aee79c52517dd2dced4a7795ca0b310c822",
+            "bodySha256": "b6825edcc217c09f003216c60b4df8486abc0c3d744223f7c167dbb666848ea1",
+            "bodyChars": 2379
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "2a812cee79e84f05ee6b113b2e03cf05879e7c34085bb34df1f7617e1cfd640b",
-        "bodySha256": "777a02f446a58f65ca19e37a57b434a933d99e0a0cdcb34ba182b94af4b79bb9",
-        "bodyChars": 2371,
+        "bodySha256": "b6825edcc217c09f003216c60b4df8486abc0c3d744223f7c167dbb666848ea1",
+        "bodyChars": 2379,
         "translations": {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
@@ -2858,8 +2865,8 @@
         "name": "赢鱼",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "087a843cc4923fc9342f2fdbad6bf996d807d2f6ff215a34d91f3049ddfa540c",
-        "sha256": "07c14da54f042da600f9388fd9b9e886b19cf55201589eb7f64e68629437a998",
-        "updatedAt": "2026-11-12T21:23:18+08:00",
+        "sha256": "d3d578e7e693fa096d667d6f326b21341459e8cae0f9889a198c3403e70c8be0",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -2902,12 +2909,19 @@
             "previousSha256": "4489ec6d8460453e976d8e61315e60d95dcaa66bebd6524be7530aad2540d14f",
             "bodySha256": "bc36a47a773e0617a59a9ba8ef80cb847e7d21d692128a971d233e9e6e1571bf",
             "bodyChars": 5232
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "d3d578e7e693fa096d667d6f326b21341459e8cae0f9889a198c3403e70c8be0",
+            "previousSha256": "07c14da54f042da600f9388fd9b9e886b19cf55201589eb7f64e68629437a998",
+            "bodySha256": "3fe31f3aff1b279c96f2b7b2b18259d6c9a094d810588bcceb9f19202b2af2a0",
+            "bodyChars": 5404
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "bc36a47a773e0617a59a9ba8ef80cb847e7d21d692128a971d233e9e6e1571bf",
-        "bodySha256": "bc36a47a773e0617a59a9ba8ef80cb847e7d21d692128a971d233e9e6e1571bf",
-        "bodyChars": 5232,
+        "bodySha256": "3fe31f3aff1b279c96f2b7b2b18259d6c9a094d810588bcceb9f19202b2af2a0",
+        "bodyChars": 5404,
         "translations": {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
@@ -2971,8 +2985,8 @@
         "name": "患",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "588978c658770fe6b0c8fb230f4826a27e9b10a1fba00f25d8a3c17a21baef2e",
-        "sha256": "4710b4ba1454e1b838d662d84a71a475535ba1459fa47ad63c96202f8b4122e7",
-        "updatedAt": "2026-11-12T21:23:18+08:00",
+        "sha256": "bc2919d5311c3bb57a97919a2a1094ec3732f358102878613fb6b09a0927b7e7",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -3008,12 +3022,19 @@
             "previousSha256": "c476a0455c77a64cb9e82deed09b608b7bb930c6e56a6d437bffe6c9310cfe40",
             "bodySha256": "00db7ba4cd133f9342db73ad76d6437fb072b202ae8778423a7d5c890aa52a7c",
             "bodyChars": 6583
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "bc2919d5311c3bb57a97919a2a1094ec3732f358102878613fb6b09a0927b7e7",
+            "previousSha256": "4710b4ba1454e1b838d662d84a71a475535ba1459fa47ad63c96202f8b4122e7",
+            "bodySha256": "f0811be43a0da55d2a83925f7515f517ccd42130cd8a02e27cc89d62908ebcb0",
+            "bodyChars": 6750
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "00db7ba4cd133f9342db73ad76d6437fb072b202ae8778423a7d5c890aa52a7c",
-        "bodySha256": "00db7ba4cd133f9342db73ad76d6437fb072b202ae8778423a7d5c890aa52a7c",
-        "bodyChars": 6583,
+        "bodySha256": "f0811be43a0da55d2a83925f7515f517ccd42130cd8a02e27cc89d62908ebcb0",
+        "bodyChars": 6750,
         "translations": {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
@@ -3071,8 +3092,8 @@
         "name": "毕方",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "5b555105a2479d26c5ff444ca9bf8273b2a1717fa2596a3197536e463ab972c8",
-        "sha256": "bb2cf2b2a5a4492c9793d00ef9b6f6974dede3c8c3c2485297047aed2e21b137",
-        "updatedAt": "2026-11-12T21:23:18+08:00",
+        "sha256": "f8759b5eba8e134e9e4a688593bb2eadbf218522f6bcf23382a54e4773990808",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -3115,12 +3136,19 @@
             "previousSha256": "30e1e61f827128a360199965bd42d0d23bd4701eb55e3025bf9f083ec927716a",
             "bodySha256": "9d235fcde3259d0726929cd82ef67f4e7a7e45f8ef88834d98c33c5d364b321d",
             "bodyChars": 6580
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "f8759b5eba8e134e9e4a688593bb2eadbf218522f6bcf23382a54e4773990808",
+            "previousSha256": "bb2cf2b2a5a4492c9793d00ef9b6f6974dede3c8c3c2485297047aed2e21b137",
+            "bodySha256": "4c6d997882c5dc688e671121e8045c6a8518cfe3fa7c4613565a096cf9d483f0",
+            "bodyChars": 6675
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "9d235fcde3259d0726929cd82ef67f4e7a7e45f8ef88834d98c33c5d364b321d",
-        "bodySha256": "9d235fcde3259d0726929cd82ef67f4e7a7e45f8ef88834d98c33c5d364b321d",
-        "bodyChars": 6580,
+        "bodySha256": "4c6d997882c5dc688e671121e8045c6a8518cfe3fa7c4613565a096cf9d483f0",
+        "bodyChars": 6675,
         "translations": {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
@@ -3184,8 +3212,8 @@
         "name": "陆吾",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "3e3a5a02d7884a40817c5229c9cd869b71ec913fdeab3f1c589e7d7f42165dae",
-        "sha256": "c2f1cd641e3452254ea2cba9654c5210186af6da285788e2f62191137fb0a730",
-        "updatedAt": "2026-11-12T21:23:18+08:00",
+        "sha256": "610343df13aa4f24cb7df0f4712c502aec5df80f2279836b4a8b449af3da6937",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -3228,12 +3256,19 @@
             "previousSha256": "c36abfa4faeaee95aee2f2d8be96d199344f3b785b43bf45fd415d25a265f851",
             "bodySha256": "f80ac75507d613e7423299033fb6eb33f7e675d434b72f94a9ea0ca83678a01b",
             "bodyChars": 5693
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "610343df13aa4f24cb7df0f4712c502aec5df80f2279836b4a8b449af3da6937",
+            "previousSha256": "c2f1cd641e3452254ea2cba9654c5210186af6da285788e2f62191137fb0a730",
+            "bodySha256": "6943809301632ed5336f244d4187fc11f0f7cb52bea341a8ee9a0fc0888327b6",
+            "bodyChars": 6272
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "f80ac75507d613e7423299033fb6eb33f7e675d434b72f94a9ea0ca83678a01b",
-        "bodySha256": "f80ac75507d613e7423299033fb6eb33f7e675d434b72f94a9ea0ca83678a01b",
-        "bodyChars": 5693,
+        "bodySha256": "6943809301632ed5336f244d4187fc11f0f7cb52bea341a8ee9a0fc0888327b6",
+        "bodyChars": 6272,
         "translations": {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
@@ -3297,8 +3332,8 @@
         "name": "九尾",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "980885368425ba59997731fb71b0e4ad88e273ff29ee63ce87f1039a4e8a4992",
-        "sha256": "87d0087662f723ea39498c01788ba9b7a3a8a7e01845fbcb02e28c812f8bcbc8",
-        "updatedAt": "2026-11-12T21:23:18+08:00",
+        "sha256": "8c68c88c9efa10c44f45964a9464b1ec9f79e02c86ff24f48ee2a9f0b52d7265",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -3334,12 +3369,19 @@
             "previousSha256": "07693c95b568f4c03bf7728601b5dc14b097eaf65ce57ea7548e4346d1a75c1e",
             "bodySha256": "75723cefd124efbdd76d7aa98712836c8fb2fc6a8d0e5db97e4a7e9f8283178e",
             "bodyChars": 4170
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "8c68c88c9efa10c44f45964a9464b1ec9f79e02c86ff24f48ee2a9f0b52d7265",
+            "previousSha256": "87d0087662f723ea39498c01788ba9b7a3a8a7e01845fbcb02e28c812f8bcbc8",
+            "bodySha256": "ef37b28794ccbc89a4ec361beac1063745054163fb278c042cf7da3e90fd0595",
+            "bodyChars": 4547
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "09ad38585069e64fb772fe5d2e465077f23aca9b0590b4a8c727ce5d001ff96b",
-        "bodySha256": "75723cefd124efbdd76d7aa98712836c8fb2fc6a8d0e5db97e4a7e9f8283178e",
-        "bodyChars": 4170,
+        "bodySha256": "ef37b28794ccbc89a4ec361beac1063745054163fb278c042cf7da3e90fd0595",
+        "bodyChars": 4547,
         "translations": {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
@@ -3391,8 +3433,8 @@
         "name": "猰貐",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "d306130f99a4ca0e158454bc0cfa82c6b362f0894ecaf79bf80c9534ed137a34",
-        "sha256": "e67f63ab9e909e7d4359e15888c7f65d6eb15d7d1c03e20015f4da69b969eb61",
-        "updatedAt": "2026-11-13T00:42:51+08:00",
+        "sha256": "1abf99d2d90edf0707cb8566edab786d84ae8b7af8f9a7b1e4a42cddee283443",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -3435,12 +3477,19 @@
             "previousSha256": "c2bef28700534cf9f095f3348a0c15e2583555ad3259a7508a72bf66285fb371",
             "bodySha256": "e452a749e32e1111989703c68f69daa19f4f2760f667e37a6983d7885d801dd6",
             "bodyChars": 5557
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "1abf99d2d90edf0707cb8566edab786d84ae8b7af8f9a7b1e4a42cddee283443",
+            "previousSha256": "e67f63ab9e909e7d4359e15888c7f65d6eb15d7d1c03e20015f4da69b969eb61",
+            "bodySha256": "11f6d0ea757adc6fe1828dd14dc8f06203b33cb01b44b4a2d7759e1cf2369448",
+            "bodyChars": 5838
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "e452a749e32e1111989703c68f69daa19f4f2760f667e37a6983d7885d801dd6",
-        "bodySha256": "e452a749e32e1111989703c68f69daa19f4f2760f667e37a6983d7885d801dd6",
-        "bodyChars": 5557,
+        "bodySha256": "11f6d0ea757adc6fe1828dd14dc8f06203b33cb01b44b4a2d7759e1cf2369448",
+        "bodyChars": 5838,
         "translations": {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
@@ -3504,8 +3553,8 @@
         "name": "诸怀",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "74668f8322dcb4d3ad76ee0fed431e1ae1944592873dea4ac6ca7e471b5ba30a",
-        "sha256": "ce2e4a272fb983c4b374cbd7b750acf1d66466b360afcba119cc74ad066d8f01",
-        "updatedAt": "2026-11-13T00:42:51+08:00",
+        "sha256": "beaaeec23f915d452b6de92c4c820eba61133ef966f7b2fc0bea71632f486377",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -3541,12 +3590,19 @@
             "previousSha256": "116bab178d9ddff0aee2eb4bc2a8fff5682f13766b3f08f461eaf9194d02d311",
             "bodySha256": "05dfaeeb5cb8301cfc838fc1e430e0d9e1ccd41928d8b906569e12b2845a2264",
             "bodyChars": 6388
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "beaaeec23f915d452b6de92c4c820eba61133ef966f7b2fc0bea71632f486377",
+            "previousSha256": "ce2e4a272fb983c4b374cbd7b750acf1d66466b360afcba119cc74ad066d8f01",
+            "bodySha256": "b0d835468d630e6a5105df6d6303570ddf01525f79a0ea9c7d243e00d63d041f",
+            "bodyChars": 6811
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "05dfaeeb5cb8301cfc838fc1e430e0d9e1ccd41928d8b906569e12b2845a2264",
-        "bodySha256": "05dfaeeb5cb8301cfc838fc1e430e0d9e1ccd41928d8b906569e12b2845a2264",
-        "bodyChars": 6388,
+        "bodySha256": "b0d835468d630e6a5105df6d6303570ddf01525f79a0ea9c7d243e00d63d041f",
+        "bodyChars": 6811,
         "translations": {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
@@ -3598,8 +3654,8 @@
         "name": "妺",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "8aa57b56790217f8fa838fed45d120a991333b2f842a1bbe471729e71917faa3",
-        "sha256": "3bd93aab8382b372bd37d559fca9f209aad8bf1bfc52652ce84bb65c0eb39786",
-        "updatedAt": "2026-11-13T00:42:51+08:00",
+        "sha256": "1530b7d8bd3d84896fb53ad1fc0fa9d0593ed9e79577c0871ae11c1adcf999d8",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -3649,12 +3705,19 @@
             "previousSha256": "1e2526bd86929559eb658279b1fc3a59ce9bd0c8eeda437d3fe32546108ddea1",
             "bodySha256": "9a4f9ffada368c379a2c1574d677bb856c6dbd9ceea3b374cf4b821eefa82b2d",
             "bodyChars": 7233
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "1530b7d8bd3d84896fb53ad1fc0fa9d0593ed9e79577c0871ae11c1adcf999d8",
+            "previousSha256": "3bd93aab8382b372bd37d559fca9f209aad8bf1bfc52652ce84bb65c0eb39786",
+            "bodySha256": "84d99200c5743f798b3a89958193cbf8afcc56831aa60d87f1a49825ba6f618e",
+            "bodyChars": 7455
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "6e5ccf8b36fb2ba004c4398975bc7855966c58bd99ed6d30193526f84bae3a51",
-        "bodySha256": "9a4f9ffada368c379a2c1574d677bb856c6dbd9ceea3b374cf4b821eefa82b2d",
-        "bodyChars": 7233,
+        "bodySha256": "84d99200c5743f798b3a89958193cbf8afcc56831aa60d87f1a49825ba6f618e",
+        "bodyChars": 7455,
         "translations": {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
@@ -3750,8 +3813,8 @@
         "name": "精卫",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "6e970ec0f03f9b7fd600217173ca7b2c9b2cbdfbf896c36774a88d9336db288a",
-        "sha256": "63ad9abc0f03c86d76aea27c523155b41f7b41d7286c1d1dd996da27a5761a7a",
-        "updatedAt": "2026-11-13T00:42:51+08:00",
+        "sha256": "3ae936edfed04d9de46edea29665c98e24aae99b814c13d63e07c061cfe78821",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -3801,12 +3864,19 @@
             "previousSha256": "e81bdc757b309c5dd8e3277b896d1ce0766f698e891a9937de365f407f1a966e",
             "bodySha256": "c8888eb67c49558e5ffda43510bb367fb161595cedf52a28de44fed223857872",
             "bodyChars": 4858
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "3ae936edfed04d9de46edea29665c98e24aae99b814c13d63e07c061cfe78821",
+            "previousSha256": "63ad9abc0f03c86d76aea27c523155b41f7b41d7286c1d1dd996da27a5761a7a",
+            "bodySha256": "f73523eba5c763583c53a828efe82175050cddd9607ca943d02cfa736df6214e",
+            "bodyChars": 4786
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "6b125845ef47c81f8d59ef403aa4b2c81002e47d6eca2082b106935edcae4bba",
-        "bodySha256": "c8888eb67c49558e5ffda43510bb367fb161595cedf52a28de44fed223857872",
-        "bodyChars": 4858,
+        "bodySha256": "f73523eba5c763583c53a828efe82175050cddd9607ca943d02cfa736df6214e",
+        "bodyChars": 4786,
         "translations": {
           "fr": {
             "firstPostedAt": "2026-11-10T08:58:14+08:00",
@@ -4004,8 +4074,8 @@
         "name": "狡",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "b2cf4dd56d68097bae327515caaf0b59427303958d9ebe608c4d30da497cd1b9",
-        "sha256": "cd36123c394993c9281f8003872bc2543086705f672237d6610d0921398a63d5",
-        "updatedAt": "2026-11-13T20:25:20+08:00",
+        "sha256": "691008c5a07d6eb8da785993971f1b4fd2ad95fa09ebe485ebe4ad0f72f3b515",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -4055,11 +4125,18 @@
             "previousSha256": "0140dd9c2bcc1e0c75036c650bd82e695e997d0ef182063b39ff4f8aac573ff9",
             "bodySha256": "b190aec8eb4c21a994a62ed29a7a1bad7f9e637ae8504e49af9c53dad94cdee7",
             "bodyChars": 6259
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "691008c5a07d6eb8da785993971f1b4fd2ad95fa09ebe485ebe4ad0f72f3b515",
+            "previousSha256": "cd36123c394993c9281f8003872bc2543086705f672237d6610d0921398a63d5",
+            "bodySha256": "f14e29e658774160a359f2f2e25be08b65bab26264495e1ae770450ddf7e46d2",
+            "bodyChars": 6259
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "8e42f9a79bf46d149bf52367a322993e3b1f667a0382064fb09005695b00d7ef",
-        "bodySha256": "b190aec8eb4c21a994a62ed29a7a1bad7f9e637ae8504e49af9c53dad94cdee7",
+        "bodySha256": "f14e29e658774160a359f2f2e25be08b65bab26264495e1ae770450ddf7e46d2",
         "bodyChars": 6259,
         "translations": {
           "fr": {
@@ -4632,8 +4709,8 @@
         "name": "天马",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "89210348481f486ba231ca7b94e8ace6783924669d8209d27afd4bf1f0ac34f9",
-        "sha256": "75a4eeffa4a9ffb39ed3b1699b8ef3ad63c0feff50734edecb0c4409a3978b6c",
-        "updatedAt": "2026-11-18T00:27:48+08:00",
+        "sha256": "63692ef6437e41da91fa2a4223031162f99e381a11379cda73a657c67c9f34ce",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -4683,11 +4760,18 @@
             "previousSha256": "8d47ed8a4603297d5bdc567125aa8f65577739ad7e5feaa017b6ae13d3d126fc",
             "bodySha256": "7a46a5766d92959406c1ccbd06111946758b03de5289a912ed2112cbf562df03",
             "bodyChars": 5500
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "63692ef6437e41da91fa2a4223031162f99e381a11379cda73a657c67c9f34ce",
+            "previousSha256": "75a4eeffa4a9ffb39ed3b1699b8ef3ad63c0feff50734edecb0c4409a3978b6c",
+            "bodySha256": "2667f0d00b3a7e0167ec2b19c5229b79568f4322bc5df732fd40f0d0b0435387",
+            "bodyChars": 5500
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "b334d9bc3257900cb525508f273026cc6d7bb28b976369e820ac3272b80babed",
-        "bodySha256": "7a46a5766d92959406c1ccbd06111946758b03de5289a912ed2112cbf562df03",
+        "bodySha256": "2667f0d00b3a7e0167ec2b19c5229b79568f4322bc5df732fd40f0d0b0435387",
         "bodyChars": 5500,
         "translations": {
           "fr": {
@@ -5019,8 +5103,8 @@
         "name": "孟极",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "2e2336635753329bb9da5604388d2d213dd2bf8e30719e7d77b280c2c81d219e",
-        "sha256": "aef66067a99d426d969b92401f295169c912dcace6ba8d5de613369e0092d64f",
-        "updatedAt": "2026-11-18T00:55:16+08:00",
+        "sha256": "9753e500786f2066a1e140a5c5b91d5bb12378b89884780d3b3a58d169766211",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -5063,11 +5147,18 @@
             "previousSha256": "40db737fa5a994d8b85eea3076350664e3865e3f6272b67a735753041c4b7971",
             "bodySha256": "bd23a8445844d9301b7a542dfd605b3661729a0486ebdbceb1c53b48965970db",
             "bodyChars": 4073
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "9753e500786f2066a1e140a5c5b91d5bb12378b89884780d3b3a58d169766211",
+            "previousSha256": "aef66067a99d426d969b92401f295169c912dcace6ba8d5de613369e0092d64f",
+            "bodySha256": "0193ad911f581c8c46cef387ae63089c4e7ca77ad6a269957426b7295514fbf3",
+            "bodyChars": 4073
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "284448800f66813b68bf9b86f2f93911eb4d52c547490f4f5da087f6e6a95fa0",
-        "bodySha256": "bd23a8445844d9301b7a542dfd605b3661729a0486ebdbceb1c53b48965970db",
+        "bodySha256": "0193ad911f581c8c46cef387ae63089c4e7ca77ad6a269957426b7295514fbf3",
         "bodyChars": 4073,
         "translations": {
           "fr": {
@@ -5146,8 +5237,8 @@
         "name": "合窳",
         "firstPostedAt": "2026-11-09T21:27:27+08:00",
         "firstSha256": "85b6fefab0c02ccb0d26b84e2607ff8f25368afcba2a998522439b0ac5145e11",
-        "sha256": "8b6f0753b66c041d424a9950feacc209190a88ab3d81f87a7f5f3a169dde0bb3",
-        "updatedAt": "2026-11-18T00:55:16+08:00",
+        "sha256": "4c489c9a15032496e87d9c1c1aca19de14fc9ccdfdec9fa40edaa8f4740ef61f",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-09T21:43:57+08:00",
@@ -5204,11 +5295,18 @@
             "previousSha256": "2ea1f942fab6387a23ad83efa5e13987627bf99f131de8175a2d21ac7af9870c",
             "bodySha256": "76b249f7f152806692fb26119515fe1bf15c29516aac63f0950102b769270904",
             "bodyChars": 4363
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "4c489c9a15032496e87d9c1c1aca19de14fc9ccdfdec9fa40edaa8f4740ef61f",
+            "previousSha256": "8b6f0753b66c041d424a9950feacc209190a88ab3d81f87a7f5f3a169dde0bb3",
+            "bodySha256": "627ea1a695eafaacae1816573b503593c1daefad3285c95cb2154cdf2474b8a3",
+            "bodyChars": 4363
           }
         ],
         "bodyFirstPostedAt": "2026-11-09T21:43:57+08:00",
         "bodyFirstSha256": "af9d9d0cf50a4a4577fd088b2a2770ce5e8db70f94fdbdda7d75eaa4ea176f40",
-        "bodySha256": "76b249f7f152806692fb26119515fe1bf15c29516aac63f0950102b769270904",
+        "bodySha256": "627ea1a695eafaacae1816573b503593c1daefad3285c95cb2154cdf2474b8a3",
         "bodyChars": 4363,
         "translations": {
           "fr": {
@@ -5636,8 +5734,8 @@
         "name": "寓",
         "firstPostedAt": "2026-11-11T00:55:01+08:00",
         "firstSha256": "43f9f71d8c25a6a5c0c0283cc8952b77f46a79919088655b005b49306ec03cbf",
-        "sha256": "81d0fc27beebb19307151daaec61b0764d1e9db0a0f69eaaf549cc71b0394b8a",
-        "updatedAt": "2026-11-18T01:10:48+08:00",
+        "sha256": "3f59a586ec1bbea2dba0cde452511eba4d0718f39e1669f4cef8614840cab727",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-12T16:39:19+08:00",
@@ -5652,11 +5750,18 @@
             "previousSha256": "acd92603f21cc2a5f94635572c590ec1958a4ec1ca92620ce5a260143f9ba7d7",
             "bodySha256": "d6378c63e528257dba023f659134326bc3a4d61892011e051a4a4790641cd369",
             "bodyChars": 3358
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "3f59a586ec1bbea2dba0cde452511eba4d0718f39e1669f4cef8614840cab727",
+            "previousSha256": "81d0fc27beebb19307151daaec61b0764d1e9db0a0f69eaaf549cc71b0394b8a",
+            "bodySha256": "1ac4339e043006ad232f090e7f8ed382d7a089d43f1ea8b6a99c88dea35388b1",
+            "bodyChars": 3358
           }
         ],
         "bodyFirstPostedAt": "2026-11-11T00:55:01+08:00",
         "bodyFirstSha256": "fad7d74fd62dda614c973f29e2c58eb481471d4a0502699c846b9acd9f2ba86f",
-        "bodySha256": "d6378c63e528257dba023f659134326bc3a4d61892011e051a4a4790641cd369",
+        "bodySha256": "1ac4339e043006ad232f090e7f8ed382d7a089d43f1ea8b6a99c88dea35388b1",
         "bodyChars": 3358,
         "translations": {
           "en": {
@@ -6121,8 +6226,8 @@
         "name": "嚣",
         "firstPostedAt": "2026-11-13T23:36:39+08:00",
         "firstSha256": "45b24ed12a31dae490a50b57a520b0b36c5b1dc1e71ab4c2b619eecc10f3a94d",
-        "sha256": "ef20b9d458eecd41c739fe18beba49bf4cf2e0859f494df84933727d97701f04",
-        "updatedAt": "2026-11-18T01:10:48+08:00",
+        "sha256": "93381b48249545359cbe7ccff3babdde962f7efcf33e7c6486bed4b488a1010c",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-14T09:41:23+08:00",
@@ -6137,11 +6242,18 @@
             "previousSha256": "9acc5500998a77a2b40bc4badbcaa038f868d0d7ff416074d82a55ff1bd821c4",
             "bodySha256": "10397d4a80d9c6b0e68544bd7c1d73bd76349f3930b05d9aa94da48b62a46f96",
             "bodyChars": 6011
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "93381b48249545359cbe7ccff3babdde962f7efcf33e7c6486bed4b488a1010c",
+            "previousSha256": "ef20b9d458eecd41c739fe18beba49bf4cf2e0859f494df84933727d97701f04",
+            "bodySha256": "2589b1286d9a6c8ae5482934e99c11b8a30d5a6c8cb8f08df8840a6e73c97d45",
+            "bodyChars": 6011
           }
         ],
         "bodyFirstPostedAt": "2026-11-13T23:36:39+08:00",
         "bodyFirstSha256": "4ba3305b95145e294c062949e7df8d66df54fc2d82cd6ce0a274591b70a60740",
-        "bodySha256": "10397d4a80d9c6b0e68544bd7c1d73bd76349f3930b05d9aa94da48b62a46f96",
+        "bodySha256": "2589b1286d9a6c8ae5482934e99c11b8a30d5a6c8cb8f08df8840a6e73c97d45",
         "bodyChars": 6011,
         "translations": {
           "en": {
@@ -6347,8 +6459,8 @@
         "name": "鵸䳜",
         "firstPostedAt": "2026-11-19T20:25:49+08:00",
         "firstSha256": "fccdf74a70d5dac7a91969d399dfeff88b6bd0ee819e6188f623bc43b75d6c29",
-        "sha256": "0df104dd98083a8cff74a586b9da03f6fb33a555a9416e98c146d62d13f0b217",
-        "updatedAt": "2026-11-27T22:19:19+08:00",
+        "sha256": "0ae04b7662f08f393ef7df0cd0b0c84594c456bb06776dd0d75fe4e7f19a0d73",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-27T22:19:19+08:00",
@@ -6356,12 +6468,19 @@
             "previousSha256": "fccdf74a70d5dac7a91969d399dfeff88b6bd0ee819e6188f623bc43b75d6c29",
             "bodySha256": "6378dc2392358db6795830a57e44272f25f42d83d6c4c80e5b4d0e6dfa2468be",
             "bodyChars": 9440
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "0ae04b7662f08f393ef7df0cd0b0c84594c456bb06776dd0d75fe4e7f19a0d73",
+            "previousSha256": "0df104dd98083a8cff74a586b9da03f6fb33a555a9416e98c146d62d13f0b217",
+            "bodySha256": "904faa0d13fd99c7931d89001c5bb391cbdfe54a2cf607a0c00e4a880237f8dd",
+            "bodyChars": 9462
           }
         ],
         "bodyFirstPostedAt": "2026-11-19T20:25:49+08:00",
         "bodyFirstSha256": "ed3432961fefe32532a429ee665b9051c8f65602a00d3e8f6f56e2aebc180d0f",
-        "bodySha256": "6378dc2392358db6795830a57e44272f25f42d83d6c4c80e5b4d0e6dfa2468be",
-        "bodyChars": 9440,
+        "bodySha256": "904faa0d13fd99c7931d89001c5bb391cbdfe54a2cf607a0c00e4a880237f8dd",
+        "bodyChars": 9462,
         "translations": {
           "en": {
             "firstPostedAt": "2026-11-19T20:25:49+08:00",
@@ -6406,12 +6525,20 @@
         "name": "讙",
         "firstPostedAt": "2026-11-19T23:23:22+08:00",
         "firstSha256": "5a9810ee49e23c6fa2944c35c32b5f112997e7e1aafc92508fd556bf7626d3c2",
-        "sha256": "5a9810ee49e23c6fa2944c35c32b5f112997e7e1aafc92508fd556bf7626d3c2",
-        "updatedAt": "2026-11-19T23:23:22+08:00",
-        "revisions": [],
+        "sha256": "288cdc748aba4782f8cb8e7f318829a0f6ac2ad763d1b45c0a91c466ff6d24b3",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
+        "revisions": [
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "288cdc748aba4782f8cb8e7f318829a0f6ac2ad763d1b45c0a91c466ff6d24b3",
+            "previousSha256": "5a9810ee49e23c6fa2944c35c32b5f112997e7e1aafc92508fd556bf7626d3c2",
+            "bodySha256": "50d45669aff971fafd6106f212a9454f5f3890bd1b88e77e4b2b96e4d3eb1519",
+            "bodyChars": 6567
+          }
+        ],
         "bodyFirstPostedAt": "2026-11-19T23:23:22+08:00",
         "bodyFirstSha256": "6622d2db10adad100783165d3da2e94c885f093115d435a9134dc72223a1b292",
-        "bodySha256": "6622d2db10adad100783165d3da2e94c885f093115d435a9134dc72223a1b292",
+        "bodySha256": "50d45669aff971fafd6106f212a9454f5f3890bd1b88e77e4b2b96e4d3eb1519",
         "bodyChars": 6567,
         "translations": {
           "en": {
@@ -6457,8 +6584,8 @@
         "name": "鸣蛇",
         "firstPostedAt": "2026-11-22T00:31:48+08:00",
         "firstSha256": "80928472eacdff864f3a5a4b54687e70c66dafce539d741f1a17b7f01d5c7268",
-        "sha256": "6e0a92c414841c4eae4ca76371fdf16b39f8602002b60bcd6becdc4b9ad41e3d",
-        "updatedAt": "2026-11-22T01:00:14+08:00",
+        "sha256": "20d6bfe0c08ba551b216b32003cd685590db277e82cef4467b8d0557abaa2db0",
+        "updatedAt": "2026-11-29T01:32:59+08:00",
         "revisions": [
           {
             "at": "2026-11-22T01:00:14+08:00",
@@ -6466,11 +6593,18 @@
             "previousSha256": "80928472eacdff864f3a5a4b54687e70c66dafce539d741f1a17b7f01d5c7268",
             "bodySha256": "0ce00e5ff8357c4a242c8fdfc1bdfe6db1fb4c1b9fc99e6c1fa8db44a06f92df",
             "bodyChars": 5599
+          },
+          {
+            "at": "2026-11-29T01:32:59+08:00",
+            "sha256": "20d6bfe0c08ba551b216b32003cd685590db277e82cef4467b8d0557abaa2db0",
+            "previousSha256": "6e0a92c414841c4eae4ca76371fdf16b39f8602002b60bcd6becdc4b9ad41e3d",
+            "bodySha256": "b7f9892a52a0c42b0964a343661d6c543d8ab64a4286b04a342ac2804eabc9ed",
+            "bodyChars": 5599
           }
         ],
         "bodyFirstPostedAt": "2026-11-22T00:31:48+08:00",
         "bodyFirstSha256": "ff517a337deff7f6c7caf3eec40cf74847694074ae1a3144967bd6345cdff020",
-        "bodySha256": "0ce00e5ff8357c4a242c8fdfc1bdfe6db1fb4c1b9fc99e6c1fa8db44a06f92df",
+        "bodySha256": "b7f9892a52a0c42b0964a343661d6c543d8ab64a4286b04a342ac2804eabc9ed",
         "bodyChars": 5599,
         "translations": {
           "en": {

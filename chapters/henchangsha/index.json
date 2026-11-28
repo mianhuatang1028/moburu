@@ -3,7 +3,7 @@
   "title": "恨长沙",
   "author": "默不如",
   "chapterCount": 61,
-  "totalChars": 280433,
+  "totalChars": 282701,
   "chapters": [
     {
       "num": 0,
@@ -193,7 +193,7 @@
       "num": 23,
       "title": "第二十三章 鹿蜀",
       "beast": "鹿蜀",
-      "chars": 2371,
+      "chars": 2379,
       "paragraphs": 55,
       "file": "23.json"
     },
@@ -201,7 +201,7 @@
       "num": 24,
       "title": "第二十四章 赢鱼",
       "beast": "赢鱼",
-      "chars": 5232,
+      "chars": 5404,
       "paragraphs": 58,
       "file": "24.json"
     },
@@ -209,7 +209,7 @@
       "num": 25,
       "title": "第二十五章 患",
       "beast": "患",
-      "chars": 6588,
+      "chars": 6750,
       "paragraphs": 84,
       "file": "25.json"
     },
@@ -217,39 +217,39 @@
       "num": 26,
       "title": "第二十六章 毕方",
       "beast": "毕方",
-      "chars": 6580,
-      "paragraphs": 126,
+      "chars": 6675,
+      "paragraphs": 120,
       "file": "26.json"
     },
     {
       "num": 27,
       "title": "第二十七章 陆吾",
       "beast": "陆吾",
-      "chars": 5694,
-      "paragraphs": 109,
+      "chars": 6272,
+      "paragraphs": 108,
       "file": "27.json"
     },
     {
       "num": 28,
       "title": "第二十八章 九尾",
       "beast": "九尾",
-      "chars": 4170,
-      "paragraphs": 80,
+      "chars": 4547,
+      "paragraphs": 77,
       "file": "28.json"
     },
     {
       "num": 29,
       "title": "第二十九章 猰貐",
       "beast": "猰貐",
-      "chars": 5557,
-      "paragraphs": 69,
+      "chars": 5838,
+      "paragraphs": 70,
       "file": "29.json"
     },
     {
       "num": 30,
       "title": "第三十章 诸怀",
       "beast": "诸怀",
-      "chars": 6388,
+      "chars": 6811,
       "paragraphs": 112,
       "file": "30.json"
     },
@@ -257,15 +257,15 @@
       "num": 31,
       "title": "第三十一章 妺",
       "beast": "妺",
-      "chars": 7233,
-      "paragraphs": 129,
+      "chars": 7455,
+      "paragraphs": 122,
       "file": "31.json"
     },
     {
       "num": 32,
       "title": "第三十二章 精卫",
       "beast": "精卫",
-      "chars": 4858,
+      "chars": 4786,
       "paragraphs": 78,
       "file": "32.json"
     },
@@ -449,7 +449,7 @@
       "num": 55,
       "title": "第五十五章 鵸䳜",
       "beast": "鵸䳜",
-      "chars": 9440,
+      "chars": 9462,
       "paragraphs": 129,
       "file": "55.json"
     },
