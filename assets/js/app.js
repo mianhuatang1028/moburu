@@ -462,6 +462,9 @@ function renderWorkDetail(elId) {
        中文页是全站概览，仍列出所有含译本的章节。 */
     if (c.translations && c.translations.length && (LANG === "zh" || hasTranslation(c, LANG)))
       stamp += ' · <span class="ch-tr">' + esc(t("translationBadge")) + '</span>';
+    /* 中文字数：章节元数据属性，各语言页口径一致，低调显示 */
+    if (c.chars)
+      stamp += ' · <span class="ch-words">' + esc(String(c.chars)) + ' ' + esc(t("words")) + '</span>';
     return '' +
       '<a class="' + cls + '" href="' + href + '">' +
         '<div class="beast" data-num="' + esc(c.num) + '">' + esc(beastName(c)) + '</div>' +
@@ -599,6 +602,9 @@ function renderReader(elId) {
   var trStamp = tr
     ? '<span>' + esc(t("translationFirst")) + '：' + esc(fmtStamp(tr.firstPostedAt, true)) + ' (UTC+8)</span>'
     : '';
+  /* 中文字数：章节元数据属性，各语言页口径一致，放在存证栏末尾低调显示 */
+  var wordsSpan = c.chars
+    ? '<span class="ch-words">' + esc(String(c.chars)) + ' ' + esc(t("words")) + '</span>' : '';
   var stampBar = pi
     ? '<div class="post-stamp"><span>' + esc(t("firstPostedFull")) + '：' +
         esc(fmtStamp(pi.firstPostedAt, true)) + ' (UTC+8)</span>' +
@@ -607,8 +613,9 @@ function renderReader(elId) {
       trStamp +
       ((pi.revisions && pi.revisions.length)
         ? '<span>' + esc(t("lastUpdated")) + '：' + esc(fmtStamp(pi.updatedAt || pi.firstPostedAt, true)) + '</span>' : '') +
-      '<span>© ' + new Date().getFullYear() + ' ' + esc(authorDisplay()) + ' · ' + esc(t("footerRights")) + '</span></div>'
-    : '';
+      '<span>© ' + new Date().getFullYear() + ' ' + esc(authorDisplay()) + ' · ' + esc(t("footerRights")) + '</span>' +
+      wordsSpan + '</div>'
+    : (wordsSpan ? '<div class="post-stamp">' + wordsSpan + '</div>' : '');
   /* 山海经神兽：小传严格取当前语言译本；该语言未译出时不回退中文，保持页面语言纯净。
      配图与语言无关，任何语言页面都显示同一张（BEAST_IMAGES 登记有图的章号）。 */
   var bioText = (c.bio && typeof c.bio === "object") ? (c.bio[LANG] || "") : "";

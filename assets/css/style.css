@@ -383,6 +383,9 @@ html[dir="rtl"] #nav .links a { margin-left: 0; margin-right: 20px; }
   white-space: nowrap; border-bottom: 1px dotted var(--gold-dim);
 }
 .ch-stamp { color: var(--text-dim); opacity: .85; white-space: nowrap; }
+/* 章节字数：低调显示，比首发/徽章更小更淡，不抢正文注意力 */
+.ch-words { font-size: 11px; color: var(--text-dim); opacity: .55; white-space: nowrap; }
+.post-stamp span.ch-words { color: var(--text-dim); opacity: .55; }
 .post-stamp {
   display: flex; flex-wrap: wrap; gap: 6px 18px;
   margin: 0 0 22px; padding-bottom: 14px;
