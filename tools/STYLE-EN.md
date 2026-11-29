@@ -99,7 +99,7 @@
 16 祸斗 Huo Dou｜17 英招 Ying Zhao｜18 重明鸟 The Chongming Bird｜19 当康 Dang Kang
 20 夫诸 Fuzhu｜21 陵鱼 The Ling Fish｜22 肥遗 Fei Yi｜23 鹿蜀 Lu Shu｜24 赢鱼 The Ying Fish
 25 患 Huan｜26 毕方 Bifang｜27 陆吾 Lu Wu｜28 九尾 The Nine-Tailed Fox｜29 猰貐 Yayu
-30 诸怀 Zhu Huai｜31 妺 Mo｜32 精卫 Jingwei｜33 茈鱼 The Purple Fish｜34 狡 Jiao｜35 蜮 Yu
+30 诸怀 Zhu Huai｜31 冉遗 Ranyi｜32 精卫 Jingwei｜33 茈鱼 The Purple Fish｜34 狡 Jiao｜35 蜮 Yu
 36 赤鱬 The Red Ru Fish｜37 并封 Bingfeng｜38 狙如 Juru｜39 天马 The Heavenly Horse
 40 媪 Ao｜41 犀渠 Xiqu｜42 孟极 Mengji｜43 合窳 Heyu｜44 诸犍 Zhujian
 
