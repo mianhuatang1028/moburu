@@ -3,7 +3,7 @@
   "title": "恨长沙",
   "author": "默不如",
   "chapterCount": 61,
-  "totalChars": 282701,
+  "totalChars": 284560,
   "chapters": [
     {
       "num": 0,
@@ -265,15 +265,15 @@
       "num": 32,
       "title": "第三十二章 精卫",
       "beast": "精卫",
-      "chars": 4786,
-      "paragraphs": 78,
+      "chars": 4745,
+      "paragraphs": 76,
       "file": "32.json"
     },
     {
       "num": 33,
       "title": "第三十三章 茈鱼",
       "beast": "茈鱼",
-      "chars": 5623,
+      "chars": 5794,
       "paragraphs": 100,
       "file": "33.json"
     },
@@ -281,15 +281,15 @@
       "num": 34,
       "title": "第三十四章 狡",
       "beast": "狡",
-      "chars": 6259,
-      "paragraphs": 131,
+      "chars": 6238,
+      "paragraphs": 130,
       "file": "34.json"
     },
     {
       "num": 35,
       "title": "第三十五章 蜮",
       "beast": "蜮",
-      "chars": 5599,
+      "chars": 5779,
       "paragraphs": 83,
       "file": "35.json"
     },
@@ -297,7 +297,7 @@
       "num": 36,
       "title": "第三十六章 赤鱬",
       "beast": "赤鱬",
-      "chars": 5504,
+      "chars": 5540,
       "paragraphs": 134,
       "file": "36.json"
     },
@@ -305,7 +305,7 @@
       "num": 37,
       "title": "第三十七章 并封",
       "beast": "并封",
-      "chars": 5346,
+      "chars": 5367,
       "paragraphs": 127,
       "file": "37.json"
     },
@@ -313,7 +313,7 @@
       "num": 38,
       "title": "第三十八章 狙如",
       "beast": "狙如",
-      "chars": 2462,
+      "chars": 2527,
       "paragraphs": 59,
       "file": "38.json"
     },
@@ -321,7 +321,7 @@
       "num": 39,
       "title": "第三十九章 天马",
       "beast": "天马",
-      "chars": 5500,
+      "chars": 5614,
       "paragraphs": 88,
       "file": "39.json"
     },
@@ -329,7 +329,7 @@
       "num": 40,
       "title": "第四十章 媪",
       "beast": "媪",
-      "chars": 3367,
+      "chars": 3390,
       "paragraphs": 63,
       "file": "40.json"
     },
@@ -337,23 +337,23 @@
       "num": 41,
       "title": "第四十一章 犀渠",
       "beast": "犀渠",
-      "chars": 2876,
-      "paragraphs": 36,
+      "chars": 2923,
+      "paragraphs": 35,
       "file": "41.json"
     },
     {
       "num": 42,
       "title": "第四十二章 孟极",
       "beast": "孟极",
-      "chars": 4073,
-      "paragraphs": 44,
+      "chars": 4173,
+      "paragraphs": 46,
       "file": "42.json"
     },
     {
       "num": 43,
       "title": "第四十三章 合窳",
       "beast": "合窳",
-      "chars": 4363,
+      "chars": 4382,
       "paragraphs": 73,
       "file": "43.json"
     },
@@ -361,23 +361,23 @@
       "num": 44,
       "title": "第四十四章 诸犍",
       "beast": "诸犍",
-      "chars": 5534,
-      "paragraphs": 81,
+      "chars": 5718,
+      "paragraphs": 83,
       "file": "44.json"
     },
     {
       "num": 45,
       "title": "第四十五章 猲狙",
       "beast": "猲狙",
-      "chars": 3270,
-      "paragraphs": 28,
+      "chars": 3414,
+      "paragraphs": 29,
       "file": "45.json"
     },
     {
       "num": 46,
       "title": "第四十六章 狌狌",
       "beast": "狌狌",
-      "chars": 4400,
+      "chars": 4533,
       "paragraphs": 65,
       "file": "46.json"
     },
@@ -385,7 +385,7 @@
       "num": 47,
       "title": "第四十七章 寓",
       "beast": "寓",
-      "chars": 3358,
+      "chars": 3434,
       "paragraphs": 22,
       "file": "47.json"
     },
@@ -393,7 +393,7 @@
       "num": 48,
       "title": "第四十八章 猼訑",
       "beast": "猼訑",
-      "chars": 5733,
+      "chars": 5767,
       "paragraphs": 32,
       "file": "48.json"
     },
@@ -401,7 +401,7 @@
       "num": 49,
       "title": "第四十九章 獓𤟎",
       "beast": "獓𤟎",
-      "chars": 3806,
+      "chars": 3809,
       "paragraphs": 41,
       "file": "49.json"
     },
@@ -417,7 +417,7 @@
       "num": 51,
       "title": "第五十一章 化蛇",
       "beast": "化蛇",
-      "chars": 3734,
+      "chars": 3775,
       "paragraphs": 47,
       "file": "51.json"
     },
@@ -425,7 +425,7 @@
       "num": 52,
       "title": "第五十二章 嚣",
       "beast": "嚣",
-      "chars": 6011,
+      "chars": 6032,
       "paragraphs": 99,
       "file": "52.json"
     },
@@ -441,7 +441,7 @@
       "num": 54,
       "title": "第五十四章 儵鱼",
       "beast": "儵鱼",
-      "chars": 4622,
+      "chars": 4625,
       "paragraphs": 82,
       "file": "54.json"
     },
@@ -449,7 +449,7 @@
       "num": 55,
       "title": "第五十五章 鵸䳜",
       "beast": "鵸䳜",
-      "chars": 9462,
+      "chars": 9467,
       "paragraphs": 129,
       "file": "55.json"
     },
@@ -457,7 +457,7 @@
       "num": 56,
       "title": "第五十六章 讙",
       "beast": "讙",
-      "chars": 6567,
+      "chars": 6584,
       "paragraphs": 80,
       "file": "56.json"
     },
@@ -465,7 +465,7 @@
       "num": 57,
       "title": "第五十七章 鸣蛇",
       "beast": "鸣蛇",
-      "chars": 5599,
+      "chars": 5618,
       "paragraphs": 89,
       "file": "57.json"
     },
@@ -473,7 +473,7 @@
       "num": 58,
       "title": "第五十八章 何罗",
       "beast": "何罗",
-      "chars": 5232,
+      "chars": 5431,
       "paragraphs": 111,
       "file": "58.json"
     },
@@ -481,16 +481,16 @@
       "num": 59,
       "title": "第五十九章 䑏疏",
       "beast": "䑏疏",
-      "chars": 4202,
-      "paragraphs": 103,
+      "chars": 4289,
+      "paragraphs": 102,
       "file": "59.json"
     },
     {
       "num": 60,
       "title": "第六十章　乘黄",
       "beast": "乘黄",
-      "chars": 3048,
-      "paragraphs": 65,
+      "chars": 3227,
+      "paragraphs": 66,
       "file": "60.json"
     }
   ]
