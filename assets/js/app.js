@@ -180,6 +180,17 @@ function chapterTitle(c) {
   return (c.title && c.title.en) || "";
 }
 
+/* 章节列表露出简介：取该章神兽小传的短版，严格用当前语言；
+   不回退中文/英文，避免非中文页冒出别的语言。 */
+function bioBrief(c) {
+  var b = (c.bio && typeof c.bio === "object") ? c.bio[LANG] : "";
+  if (!b) return "";
+  b = String(b).replace(/\s+/g, " ").trim();
+  var max = (LANG === "zh" || LANG === "ja") ? 36 : (LANG === "ar" ? 64 : 80);
+  if (b.length <= max) return b;
+  return b.slice(0, max).replace(/[\s，。、；：·,;:.!?！？]+$/, "") + "…";
+}
+
 /* 章节展示顺序：作品可用 chapterOrder（num 数组）自由重排叙事顺序。
    未配置时按 chapters 数组原顺序（零回归）。num 始终不变：URL、神兽名、
    正文、章节对应关系都不动，读者收藏的旧链接不会失效。 */
@@ -465,11 +476,13 @@ function renderWorkDetail(elId) {
     /* 中文字数：章节元数据属性，各语言页口径一致，低调显示 */
     if (c.chars)
       stamp += ' · <span class="ch-words">' + esc(String(c.chars)) + ' ' + esc(t("words")) + '</span>';
+    /* 章节列表副标题：神兽索引作品露出该章小传短版，不再重复全书统一介绍句。 */
+    var sub = w.beastIndex ? esc(bioBrief(c)) : esc(chapterTitle(c));
     return '' +
       '<a class="' + cls + '" href="' + href + '">' +
         '<div class="beast" data-num="' + esc(c.num) + '">' + esc(beastName(c)) + '</div>' +
         '<div class="meta"><div class="t">' + esc(chapterTitle(c)) + '</div>' +
-        '<div class="b">' + (w.beastIndex ? (esc(t("chIndexSub").replace("。", "")) + ' · ' + esc(beastName(c))) : esc(chapterTitle(c))) + stamp + '</div></div>' +
+        '<div class="b">' + sub + stamp + '</div></div>' +
         go +
       '</a>';
   }).join("");
